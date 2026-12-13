@@ -76,6 +76,22 @@ export interface SearchMultiResponse {
   total_results: number;
 }
 
+export interface PersonSummary {
+  id: number;
+  name: string;
+  profile_path?: string | null;
+  known_for_department?: string;
+  popularity?: number;
+  known_for?: { id: number; media_type?: string; title?: string; name?: string }[];
+}
+
+export interface PeoplePage {
+  page: number;
+  results: PersonSummary[];
+  total_pages: number;
+  total_results: number;
+}
+
 export interface PersonDetails {
   id: number;
   name: string;
@@ -217,6 +233,31 @@ const base = { staleTime: QUERY_STALE_TIME, gcTime: QUERY_GC_TIME } as const;
    Query option factories (used by hooks AND prefetchers)
 ----------------------------------------- */
 
+/** TMDB serves 20 results per page and caps lists at 500 pages. */
+const TMDB_PAGE_SIZE = 20;
+const TMDB_MAX_PAGES = 500;
+
+/** Re-slice TMDB's 20-per-page lists into pages of `size` (fetching the 1–2 TMDB pages that cover it). */
+async function pagedPeople(path: string, params: Params, page: number, size: number, signal?: AbortSignal): Promise<PeoplePage> {
+  const from = (page - 1) * size; // 0-based index into the full list
+  const first = Math.floor(from / TMDB_PAGE_SIZE) + 1;
+  const last = Math.floor((from + size - 1) / TMDB_PAGE_SIZE) + 1;
+  const fetched = await Promise.all(
+    Array.from({ length: Math.min(last, TMDB_MAX_PAGES) - first + 1 }, (_, i) =>
+      tmdb<PeoplePage>(path, { ...params, page: first + i }, signal)
+    )
+  );
+  const offset = from - (first - 1) * TMDB_PAGE_SIZE;
+  const total = Math.min(fetched[0]?.total_results ?? 0, TMDB_MAX_PAGES * TMDB_PAGE_SIZE);
+  return {
+    page,
+    results: fetched.flatMap((r) => r.results ?? []).slice(offset, offset + size),
+    total_results: total,
+    total_pages: Math.max(1, Math.ceil(total / size)),
+  };
+}
+
+
 export const q = {
   trending: (media: Media, window: 'day' | 'week') =>
     queryOptions({ ...base, queryKey: ['tmdb', 'trending', media, window], queryFn: ({ signal }) => tmdb(`trending/${media}/${window}`, undefined, signal) }),
@@ -260,8 +301,10 @@ export const q = {
     queryOptions({ ...base, queryKey: ['tmdb', media, id, 'images'], queryFn: ({ signal }) => tmdb(`${media}/${id}/images`, undefined, signal), enabled: Boolean(id) }),
   recommendations: (media: Media, id: number) =>
     queryOptions({ ...base, queryKey: ['tmdb', media, id, 'recommendations'], queryFn: ({ signal }) => tmdb(`${media}/${id}/recommendations`, undefined, signal), enabled: Boolean(id) }),
-  popularPeople: () =>
-    queryOptions({ ...base, queryKey: ['tmdb', 'person', 'popular'], queryFn: ({ signal }) => tmdb('person/popular', undefined, signal) }),
+  popularPeople: (page = 1, size = TMDB_PAGE_SIZE) =>
+    queryOptions({ ...base, queryKey: ['tmdb', 'person', 'popular', page, size], queryFn: ({ signal }) => pagedPeople('person/popular', {}, page, size, signal), placeholderData: (prev) => prev }),
+  searchPeople: (query: string, page = 1, size = TMDB_PAGE_SIZE) =>
+    queryOptions({ ...base, staleTime: 1000 * 60 * 5, queryKey: ['tmdb', 'search', 'person', query.trim(), page, size], queryFn: ({ signal }) => pagedPeople('search/person', { query: query.trim() }, page, size, signal), enabled: Boolean(query.trim()), placeholderData: (prev) => prev }),
   person: (id: number) =>
     queryOptions({ ...base, queryKey: ['tmdb', 'person', id], queryFn: ({ signal }) => tmdb<PersonDetails>(`person/${id}`, undefined, signal), enabled: Boolean(id) }),
   personCredits: (id: number) =>
@@ -307,7 +350,8 @@ export const useTVImages = (id: number) => useQuery(q.images('tv', id));
 export const useMovieRecommendations = (id: number) => useQuery(q.recommendations('movie', id));
 export const useTVRecommendations = (id: number) => useQuery(q.recommendations('tv', id));
 
-export const usePopularPeople = () => useQuery(q.popularPeople());
+export const usePopularPeople = (page = 1, size?: number) => useQuery(q.popularPeople(page, size));
+export const useSearchPeople = (query: string, page = 1, size?: number) => useQuery(q.searchPeople(query, page, size));
 export const usePersonDetails = (id: number) => useQuery(q.person(id));
 export const usePersonCombinedCredits = (id: number) => useQuery(q.personCredits(id));
 export const usePersonExternalIds = (id: number) => useQuery(q.personExternalIds(id));
@@ -320,14 +364,3 @@ export const useEventDetails = (id?: string) => useQuery(q.event(id ?? ''));
 
 export const useSearchMulti = (query: string) => useQuery(q.search(query));
 
-const useSearchByType = (query: string, type: MultiResult['media_type']) =>
-  useQuery({
-    ...q.search(query),
-    select: (data): SearchMultiResponse => {
-      const results = (data?.results ?? []).filter((r) => r.media_type === type);
-      return { ...data, results, total_results: results.length };
-    },
-  });
-export const useSearchMovies = (query: string) => useSearchByType(query, 'movie');
-export const useSearchTV = (query: string) => useSearchByType(query, 'tv');
-export const useSearchPeople = (query: string) => useSearchByType(query, 'person');

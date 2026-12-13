@@ -25,5 +25,5 @@ export const PROFILE_LINKS: NavItem[] = [
   { label: 'Lists', href: '/profile/lists' },
   { label: 'Favorites', href: '/profile/favorites' },
   { label: 'Watchlist', href: '/profile/watchlist' },
-  { label: 'Ratings', href: '/profile/ratings' },
+  { label: 'Activity', href: '/profile/activity' },
 ];

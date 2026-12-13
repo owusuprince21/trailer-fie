@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState, type RefObject } from 'react';
 import { useRouter } from 'next/navigation';
 import { useQuery } from '@tanstack/react-query';
-import { q } from '@/lib/queries';
+import { q, type MultiResult } from '@/lib/queries';
 import { getImageUrl } from '@/lib/tmdb';
 
 export type Suggestion = {
@@ -19,10 +19,11 @@ const MIN_CHARS = 2;
 const MAX_ITEMS = 6;
 
 /** Live search-as-you-type: debounced TMDB multi-search, keyboard navigation, outside-click close. */
-export function useSearchSuggest(containerRef: RefObject<HTMLElement | null>) {
+export function useSearchSuggest(containerRef: RefObject<HTMLElement | null>, opts: { peopleOnly?: boolean; onSubmitTerm?: (term: string) => void; initialQuery?: string } = {}) {
+  const peopleOnly = opts.peopleOnly ?? false;
   const router = useRouter();
-  const [query, setQuery] = useState('');
-  const [debounced, setDebounced] = useState('');
+  const [query, setQuery] = useState(opts.initialQuery ?? '');
+  const [debounced, setDebounced] = useState((opts.initialQuery ?? '').trim());
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(-1);
 
@@ -32,12 +33,22 @@ export function useSearchSuggest(containerRef: RefObject<HTMLElement | null>) {
   }, [query]);
 
   const enabled = debounced.length >= MIN_CHARS;
-  const { data, isFetching } = useQuery(q.search(enabled ? debounced : ''));
+  const multi = useQuery({ ...q.search(enabled && !peopleOnly ? debounced : ''), enabled: enabled && !peopleOnly });
+  const people = useQuery({ ...q.searchPeople(enabled && peopleOnly ? debounced : ''), enabled: enabled && peopleOnly });
+  const isFetching = peopleOnly ? people.isFetching : multi.isFetching;
+  // search/person results carry no media_type, so tag them
+  const results = useMemo<MultiResult[]>(
+    () =>
+      peopleOnly
+        ? (people.data?.results ?? []).map((p) => ({ ...p, media_type: 'person' as const }))
+        : (multi.data?.results ?? []),
+    [peopleOnly, people.data, multi.data]
+  );
 
   const items = useMemo<Suggestion[]>(() => {
     if (!enabled) return [];
     const out: Suggestion[] = [];
-    for (const r of data?.results ?? []) {
+    for (const r of results) {
       if (r.media_type === 'movie') {
         out.push({
           key: `movie-${r.id}`,
@@ -67,7 +78,7 @@ export function useSearchSuggest(containerRef: RefObject<HTMLElement | null>) {
       if (out.length >= MAX_ITEMS) break;
     }
     return out;
-  }, [data, enabled]);
+  }, [results, enabled]);
 
   // Close on outside click
   useEffect(() => {
@@ -94,7 +105,8 @@ export function useSearchSuggest(containerRef: RefObject<HTMLElement | null>) {
     const term = query.trim();
     if (!term) return;
     setOpen(false);
-    router.push(`/search?q=${encodeURIComponent(term)}`);
+    if (opts.onSubmitTerm) opts.onSubmitTerm(term);
+    else router.push(`/search?q=${encodeURIComponent(term)}`);
   };
 
   const submit = (e: React.FormEvent) => {

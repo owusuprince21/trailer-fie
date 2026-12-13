@@ -9,15 +9,13 @@ import {
   User as UserIcon,
   Film,
   Heart,
-  Star,
   List as ListIcon,
   LogOut,
-  Settings,
   PlayCircle,
   Eye,
 } from 'lucide-react';
-import { onAuthStateChanged, User as FirebaseUser } from 'firebase/auth';
-import { getAuthClient, signInWithGoogle, logout, completeAuthRedirect } from '@/lib/firebase';
+import { signInWithGoogle, logout } from '@/lib/firebase';
+import { useAuthGuard } from '@/components/profile/use-auth-guard';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 
@@ -49,29 +47,6 @@ import 'keen-slider/keen-slider.min.css';
 import { motion } from 'framer-motion';
 import { useKeenSlider } from 'keen-slider/react';
 
-// ✅ Instead of importing `auth`, get it here safely:
-const auth = getAuthClient();
-
-/* ---------------- Auth hook ---------------- */
-function useAuthGuard() {
-  const [authReady, setAuthReady] = useState(false);
-  const [user, setUser] = useState<FirebaseUser | null>(null);
-
-  useEffect(() => {
-    let unsub = () => {};
-    (async () => {
-      await completeAuthRedirect().catch(() => {});
-      unsub = onAuthStateChanged(auth, (u) => {
-        setUser(u);
-        setAuthReady(true);
-      });
-    })();
-    return () => unsub();
-  }, []);
-
-  return { authReady, user };
-}
-
 /* ---------------- Utils ---------------- */
 function numberFmt(n: number) {
   try {
@@ -84,7 +59,7 @@ function numberFmt(n: number) {
 /* ---------------- Page ---------------- */
 export default function ProfilePage() {
   const router = useRouter();
-  const { authReady, user } = useAuthGuard();
+  const { ready: authReady, user } = useAuthGuard();
 
   // Store snapshots
   const [favorites, setFavorites] = useState<StoreItem[]>([]);
@@ -150,7 +125,6 @@ export default function ProfilePage() {
 
   const stats = useMemo(
     () => ({
-      ratings: 0,
       watchlist: watchlist.length,
       favorites: favorites.length,
       lists: lists.length,
@@ -179,7 +153,7 @@ export default function ProfilePage() {
           </div>
           <h1 className="text-2xl font-bold text-white">Sign in to view your profile</h1>
           <p className="mt-2 text-white/70">
-            Track your watchlist, ratings, favorites, lists and trailers you watch.
+            Track your watchlist, favorites, lists and the trailers you watch.
           </p>
           <div className="mt-6">
             <Button onClick={handleSignIn} variant="brand">
@@ -225,16 +199,6 @@ export default function ProfilePage() {
             </div>
 
             <div className="flex items-center gap-2">
-              <Button
-                variant="outline"
-                className="border-white/20 bg-white/10 text-white hover:bg-white/15"
-                asChild
-              >
-                <Link href="/profile/settings">
-                  <Settings className="mr-2 h-4 w-4" />
-                  Settings
-                </Link>
-              </Button>
               <Button onClick={handleSignOut} className="bg-rose-600 hover:bg-rose-700">
                 <LogOut className="mr-2 h-4 w-4" />
                 Logout
@@ -243,12 +207,11 @@ export default function ProfilePage() {
           </div>
 
           {/* Stat cards */}
-          <div className="mt-6 grid grid-cols-2 sm:grid-cols-5 gap-3">
-            <StatCard icon={<Star className="h-4 w-4" />} label="Ratings"   value={numberFmt(stats.ratings)}   href="/profile" />
+          <div className="mt-6 grid grid-cols-2 sm:grid-cols-4 gap-3">
             <StatCard icon={<Film className="h-4 w-4" />} label="Watchlist" value={numberFmt(stats.watchlist)} href="/profile/watchlist" />
             <StatCard icon={<Heart className="h-4 w-4" />} label="Favorites" value={numberFmt(stats.favorites)} href="/profile/favorites" />
             <StatCard icon={<ListIcon className="h-4 w-4" />} label="Lists"  value={numberFmt(stats.lists)}    href="/profile/lists" />
-            <StatCard icon={<PlayCircle className="h-4 w-4" />} label="Your Watch" value={numberFmt(stats.watched)} href="/profile/activity" />
+            <StatCard icon={<PlayCircle className="h-4 w-4" />} label="Watch history" value={numberFmt(stats.watched)} href="/profile/activity" />
           </div>
         </div>
       </section>
@@ -260,11 +223,14 @@ export default function ProfilePage() {
           <Panel
             title="Recent Activity"
             action={
-              <DialogPreviewAction
-                title="Recent Activity"
-                description="Latest trailers you've watched."
-                items={watchEventsToItems(watchEvents)}
-              />
+              <div className="flex items-center gap-2">
+                <DialogPreviewAction
+                  title="Recent Activity"
+                  description="Latest trailers you've watched."
+                  items={watchEventsToItems(watchEvents)}
+                />
+                <LinkAction href="/profile/activity">History</LinkAction>
+              </div>
             }
           >
             {watchEvents.length === 0 ? (
@@ -329,19 +295,6 @@ export default function ProfilePage() {
             )}
           </Panel>
 
-          {/* Ratings (placeholder) */}
-          <Panel
-            title="Your Ratings"
-            action={<LinkAction href="/profile">Manage</LinkAction>}
-            className="lg:col-span-2"
-          >
-            <EmptyState
-              label="You haven’t rated anything"
-              hint="Rate titles to get better recommendations."
-              cta={{ href: '/movies/airing-today', label: 'Find something to rate' }}
-            />
-          </Panel>
-
           {/* Lists */}
           <Panel
             title="Lists"
@@ -355,6 +308,7 @@ export default function ProfilePage() {
                 <LinkAction href="/profile/lists">Create</LinkAction>
               </div>
             }
+            className="lg:col-span-2"
           >
             {lists.length === 0 ? (
               <EmptyState
@@ -427,7 +381,7 @@ function ProfileSkeleton() {
           </div>
         </div>
 
-        <div className="mt-6 grid grid-cols-2 sm:grid-cols-5 gap-3">
+        <div className="mt-6 grid grid-cols-2 sm:grid-cols-4 gap-3">
           {Array.from({ length: 5 }).map((_, i) => (
             <div key={i} className="rounded-xl border border-white/10 bg-white/5 p-4">
               <div className="mb-2 h-5 w-16 rounded bg-white/10 animate-pulse" />

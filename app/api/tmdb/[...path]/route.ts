@@ -32,6 +32,7 @@ const RULES: Rule[] = [
   { pattern: /^person\/\d+$/, fixed: { append_to_response: 'movie_credits,tv_credits' }, forward: ['language'] },
   { pattern: /^person\/\d+\/(combined_credits|external_ids)$/, forward: ['language'] },
   { pattern: /^search\/multi$/, forward: [...COMMON, 'query', 'include_adult'], revalidate: 0 },
+  { pattern: /^search\/person$/, forward: [...COMMON, 'query', 'include_adult'], revalidate: 0 },
   { pattern: /^genre\/(movie|tv)\/list$/, forward: ['language'], revalidate: 86400 },
   {
     pattern: /^discover\/(movie|tv)$/,
