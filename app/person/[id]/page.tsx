@@ -614,9 +614,9 @@ export default function PersonDetailPage() {
                 </div>
               </div>
 
-              <div className="mt-4 overflow-hidden rounded-xl border border-white/10 bg-white text-gray-950 shadow-xl">
+              <div className="mt-4 overflow-hidden rounded-xl border border-white/10 bg-white/5 text-white shadow-xl shadow-black/30">
                 {actingCredits.length === 0 && (
-                  <div className="p-4 text-gray-500">No acting credits found.</div>
+                  <div className="p-4 text-gray-400">No acting credits found.</div>
                 )}
 
                 {actingCredits.map((c, index) => {
@@ -628,16 +628,16 @@ export default function PersonDetailPage() {
                   return (
                     <div
                       key={c.credit_id ?? `${c.media_type}-${c.id}-${title}-${index}`}
-                      className="border-b border-gray-200 p-4 last:border-b-0 sm:p-5"
+                      className="border-b border-white/10 p-4 last:border-b-0 sm:p-5"
                     >
                       <div className="flex items-start gap-4 sm:gap-6">
-                        <div className="w-12 shrink-0 text-sm text-gray-500">{year}</div>
+                        <div className="w-12 shrink-0 text-sm text-gray-400">{year}</div>
                         <BadgeCheck className="mt-0.5 h-4 w-4 shrink-0 text-gray-400" />
                         <div className="flex-1">
                           <Link href={href} className="font-bold text-gray-950 hover:underline">
                             {title}
                           </Link>
-                          <div className="mt-1 text-sm text-gray-600">{role || '—'}</div>
+                          <div className="mt-1 text-sm text-gray-400">{role || '—'}</div>
                         </div>
                       </div>
                     </div>

@@ -74,7 +74,7 @@ export default function ListsPage() {
     return (
       <div className="max-w-3xl mx-auto p-6 text-center">
         <p className="text-white/80 mb-4">Sign in to manage your lists.</p>
-        <Button onClick={() => signInWithGoogle()} className="bg-sky-600 hover:bg-sky-700">
+        <Button onClick={() => signInWithGoogle()} variant="brand">
           Sign in
         </Button>
       </div>
@@ -93,7 +93,7 @@ export default function ListsPage() {
         <h1 className="text-2xl font-bold text-white flex items-center gap-2">
           <ListIcon className="h-5 w-5 text-sky-400" /> Lists
         </h1>
-        <Button asChild variant="outline" className="border-white/20 bg-white/10 text-white hover:bg-white">
+        <Button asChild variant="glass">
           <Link href="/profile">Back to Profile</Link>
         </Button>
       </header>

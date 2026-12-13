@@ -4,6 +4,7 @@ import { useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { useQueryClient } from '@tanstack/react-query';
 import { q } from '@/lib/queries';
+import { homeFeeds, todayISO } from '@/lib/home-feeds';
 import { prefetchAward, prefetchEvent, prefetchMovie, prefetchTV } from '@/lib/prefetch';
 
 function runWhenIdle(callback: () => void) {
@@ -30,27 +31,27 @@ export default function HomeDataPrefetcher() {
         router.prefetch(href);
       });
 
+      const feeds = homeFeeds(todayISO());
+
       const warmHome = async () => {
+        // Default (visible) tab of each section first, then the other tabs in the background.
         const [trendingDay, trendingWeek, popularMovies, popularTV, awards, events] = await Promise.all([
-          queryClient.fetchQuery(q.trending('movie', 'day')),
-          queryClient.fetchQuery(q.trending('movie', 'week')),
-          queryClient.fetchQuery(q.list('movie', 'popular')),
-          queryClient.fetchQuery(q.list('tv', 'popular')),
+          queryClient.fetchQuery(feeds.trending('day').query),
+          queryClient.fetchQuery(feeds.trending('week').query),
+          queryClient.fetchQuery(feeds.latest.theater.query),
+          queryClient.fetchQuery(feeds.popular.tv.query),
           queryClient.fetchQuery(q.awards()),
           queryClient.fetchQuery(q.events({ page: 0, size: 24, countryCode: 'US' })),
-          queryClient.prefetchQuery(q.list('movie', 'now_playing')),
-          queryClient.prefetchQuery(q.list('movie', 'upcoming')),
-          queryClient.prefetchQuery(q.list('movie', 'top_rated')),
-          queryClient.prefetchQuery(q.list('tv', 'airing_today')),
-          queryClient.prefetchQuery(q.list('tv', 'on_the_air')),
-          queryClient.prefetchQuery(q.list('tv', 'top_rated')),
-          queryClient.prefetchQuery(q.discover('movie', { with_watch_monetization_types: 'flatrate' })),
-          queryClient.prefetchQuery(q.discover('movie', { with_watch_monetization_types: 'rent' })),
-          queryClient.prefetchQuery(q.discover('movie', { with_watch_monetization_types: 'free' })),
-          queryClient.prefetchQuery(q.discover('movie', { with_watch_monetization_types: 'flatrate', sort_by: 'popularity.desc' })),
-          queryClient.prefetchQuery(q.discover('movie', { with_watch_monetization_types: 'rent', sort_by: 'popularity.desc' })),
-          queryClient.prefetchQuery(q.discover('movie', { with_release_type: '3', sort_by: 'popularity.desc' })),
-          queryClient.prefetchQuery(q.discover('tv', { with_watch_monetization_types: 'free' })),
+          ...[
+            feeds.latest.upcoming,
+            feeds.latest.streaming,
+            feeds.latest.tv,
+            feeds.popular.streaming,
+            feeds.popular.rent,
+            feeds.popular.topRated,
+            feeds.free.movies,
+            feeds.free.tv,
+          ].map((f) => queryClient.prefetchQuery(f.query)),
         ]);
 
         const movieIds = [

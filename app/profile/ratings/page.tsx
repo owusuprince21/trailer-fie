@@ -32,7 +32,7 @@ export default function RatingsPage() {
     return (
       <div className="max-w-3xl mx-auto p-6 text-center">
         <p className="text-white/80 mb-4">Sign in to see your ratings.</p>
-        <Button onClick={() => signInWithGoogle()} className="bg-sky-600 hover:bg-sky-700">
+        <Button onClick={() => signInWithGoogle()} variant="brand">
           Sign in
         </Button>
       </div>
@@ -45,7 +45,7 @@ export default function RatingsPage() {
         <h1 className="text-2xl font-bold text-white flex items-center gap-2">
           <Star className="h-5 w-5 text-yellow-300" /> Ratings
         </h1>
-        <Button asChild variant="outline" className="border-white/20 text-black">
+        <Button asChild variant="glass">
           <Link href="/profile">Back to Profile</Link>
         </Button>
       </header>

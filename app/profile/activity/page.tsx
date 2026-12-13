@@ -126,7 +126,7 @@ export default function ActivityPage() {
             Sign in to view your trailer watches, favorites and watchlist.
           </p>
           <div className="mt-5">
-            <Button onClick={() => signInWithGoogle()} className="bg-sky-600 hover:bg-sky-700">
+            <Button onClick={() => signInWithGoogle()} variant="brand">
               Continue with Google
             </Button>
           </div>
@@ -146,8 +146,7 @@ export default function ActivityPage() {
         </div>
         {counts.watches > 0 && (
           <Button
-            variant="outline"
-            className="border-white/20 bg-white/10 text-white hover:bg-white"
+            variant="glass"
             onClick={() => clearWatchEvents(user.uid)}
           >
             Clear watch history

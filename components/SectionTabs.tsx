@@ -1,23 +1,17 @@
 'use client';
 
-import { useState } from 'react';
+import { createContext, useContext, useEffect, useMemo, useRef, useState } from 'react';
+import { useQuery } from '@tanstack/react-query';
 import { Tabs, TabsContent } from '@/components/tabs';
 import Carousel from '@/components/Carousel';
 import MovieCard from '@/components/MovieCard';
-import {
-  useTrending,
-  useDiscover,
-  usePopular,
-  useNowPlaying,
-  useAiringToday,
-  useOnTheAir,
-} from '@/lib/queries';
+import { homeFeeds, todayISO, type Feed } from '@/lib/home-feeds';
 
 /* =============================== Types =============================== */
 
 type TrendingTab = 'today' | 'week';
-type LatestTab = 'popular' | 'streaming' | 'tv' | 'rent' | 'theater';
-type PopularTab = 'streaming' | 'tv' | 'rent' | 'theater';
+type LatestTab = 'theater' | 'upcoming' | 'streaming' | 'tv';
+type PopularTab = 'streaming' | 'rent' | 'tv' | 'topRated';
 type FreeTab = 'movies' | 'tv';
 
 interface SectionTabsProps {
@@ -128,87 +122,81 @@ function SkeletonCarousel({ count = 8 }: { count?: number }) {
   );
 }
 
-/* ============================= Carousels ============================= */
+/* ===================== Cross-section de-duplication ====================
+ * Sections are ordered (0 = first on the page). A title shown in an earlier
+ * section is filtered out of later ones, so the same movie never repeats down
+ * the page. Only what is actually visible (the active tab) is claimed.
+ */
 
-function TrendingCarousel({ timeWindow }: { timeWindow: 'day' | 'week' }) {
-  const { data: movies } = useTrending('movie', timeWindow);
-  if (!movies?.results) return <SkeletonCarousel />;
-  return (
-    <Carousel>
-      {movies.results.map((m: any) => (
-        <MovieCard key={m.id} movie={m} mediaType="movie" />
-      ))}
-    </Carousel>
+type Claim = { section: number; ids: string[] };
+type FeedApi = {
+  claim: (key: string, section: number, ids: string[]) => void;
+  release: (key: string) => void;
+  seenBefore: (section: number) => Set<string>;
+};
+const FeedCtx = createContext<{ api: FeedApi; version: number } | null>(null);
+
+export function HomeFeedProvider({ children }: { children: React.ReactNode }) {
+  const claims = useRef(new Map<string, Claim>());
+  const [version, setVersion] = useState(0);
+
+  const api = useMemo<FeedApi>(
+    () => ({
+      claim(key, section, ids) {
+        const prev = claims.current.get(key);
+        if (prev && prev.section === section && prev.ids.join() === ids.join()) return;
+        claims.current.set(key, { section, ids });
+        setVersion((v) => v + 1);
+      },
+      release(key) {
+        if (claims.current.delete(key)) setVersion((v) => v + 1);
+      },
+      seenBefore(section) {
+        const seen = new Set<string>();
+        claims.current.forEach((c) => {
+          if (c.section < section) c.ids.forEach((id) => seen.add(id));
+        });
+        return seen;
+      },
+    }),
+    []
   );
+
+  const value = useMemo(() => ({ api, version }), [api, version]);
+  return <FeedCtx.Provider value={value}>{children}</FeedCtx.Provider>;
 }
 
-function PopularCarousel() {
-  const { data: movies } = usePopular('movie');
-  if (!movies?.results) return <SkeletonCarousel />;
-  return (
-    <Carousel>
-      {movies.results.map((m: any) => (
-        <MovieCard key={m.id} movie={m} mediaType="movie" />
-      ))}
-    </Carousel>
-  );
-}
+const SECTION_ORDER = { trending: 0, 'latest-trailers': 1, popular: 2, 'free-to-watch': 3 } as const;
 
-function NowPlayingCarousel() {
-  const { data: movies } = useNowPlaying();
-  if (!movies?.results) return <SkeletonCarousel />;
-  return (
-    <Carousel>
-      {movies.results.map((m: any) => (
-        <MovieCard key={m.id} movie={m} mediaType="movie" />
-      ))}
-    </Carousel>
-  );
-}
+/* ============================== Carousel ============================== */
 
-function AiringTodayCarousel() {
-  const { data: shows } = useAiringToday();
-  if (!shows?.results) return <SkeletonCarousel />;
-  return (
-    <Carousel>
-      {shows.results.map((s: any) => (
-        <MovieCard key={s.id} movie={s} mediaType="tvs" />
-      ))}
-    </Carousel>
-  );
-}
+function FeedCarousel({ feed, section, tab }: { feed: Feed; section: number; tab: string }) {
+  const ctx = useContext(FeedCtx);
+  const { data } = useQuery(feed.query);
+  const results: any[] | undefined = data?.results;
 
-function OnTheAirCarousel() {
-  const { data: shows } = useOnTheAir();
-  if (!shows?.results) return <SkeletonCarousel />;
-  return (
-    <Carousel>
-      {shows.results.map((s: any) => (
-        <MovieCard key={s.id} movie={s} mediaType="tvs" />
-      ))}
-    </Carousel>
-  );
-}
+  const key = `${section}:${tab}`;
+  const items = useMemo(() => {
+    if (!results) return null;
+    const seen = ctx?.api.seenBefore(section);
+    return results.filter((item) => item?.id && !seen?.has(`${feed.media}:${item.id}`));
+    // `ctx.version` changes whenever an earlier section claims/releases titles
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [results, ctx?.version, section, feed.media]);
 
-/** Accepts 'movie' | 'tvs' for app routing, converts to API 'movie' | 'tv' */
-function DiscoverCarousel({
-  mediaType,
-  params,
-}: {
-  mediaType: 'movie' | 'tvs' | 'tv';
-  params: Record<string, string>;
-}) {
-  const apiMediaType: 'movie' | 'tv' = mediaType === 'tvs' ? 'tv' : mediaType;
-  const { data } = useDiscover(apiMediaType, params);
-  if (!data?.results) return <SkeletonCarousel />;
+  const signature = items?.map((i) => i.id).join(',') ?? '';
+  useEffect(() => {
+    if (!ctx || !items) return;
+    ctx.api.claim(key, section, items.map((i) => `${feed.media}:${i.id}`));
+    return () => ctx.api.release(key);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [signature, key, section, feed.media, ctx?.api]);
+
+  if (!items) return <SkeletonCarousel />;
   return (
     <Carousel>
-      {data.results.map((item: any) => (
-        <MovieCard
-          key={item.id}
-          movie={item}
-          mediaType={mediaType === 'tv' ? 'tvs' : mediaType}
-        />
+      {items.map((item) => (
+        <MovieCard key={item.id} movie={item} mediaType={feed.media} />
       ))}
     </Carousel>
   );
@@ -217,18 +205,13 @@ function DiscoverCarousel({
 /* ============================= Main Component ============================= */
 
 export default function SectionTabs({ title, type }: SectionTabsProps) {
-  // Controlled values for each section
+  const section = SECTION_ORDER[type];
+  const feeds = useMemo(() => homeFeeds(todayISO()), []);
+
   const [trendingValue, setTrendingValue] = useState<TrendingTab>('today');
-  const [latestValue, setLatestValue] = useState<LatestTab>('popular');
+  const [latestValue, setLatestValue] = useState<LatestTab>('theater');
   const [popularValue, setPopularValue] = useState<PopularTab>('streaming');
   const [freeValue, setFreeValue] = useState<FreeTab>('movies');
-
-  // Typed handlers (no implicit any)
-  const handleTrendingChange = (v: string) =>
-    setTrendingValue(v as TrendingTab);
-  const handleLatestChange = (v: string) => setLatestValue(v as LatestTab);
-  const handlePopularChange = (v: string) => setPopularValue(v as PopularTab);
-  const handleFreeChange = (v: string) => setFreeValue(v as FreeTab);
 
   const Header = ({ children }: { children: React.ReactNode }) => (
     <div className="mb-6 flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
@@ -239,11 +222,11 @@ export default function SectionTabs({ title, type }: SectionTabsProps) {
 
   if (type === 'trending') {
     return (
-      <Tabs value={trendingValue} onValueChange={handleTrendingChange} className="w-full">
+      <Tabs value={trendingValue} onValueChange={(v) => setTrendingValue(v as TrendingTab)} className="w-full">
         <Header>
           <SwitchPills
             value={trendingValue}
-            onValueChange={handleTrendingChange}
+            onValueChange={(v) => setTrendingValue(v as TrendingTab)}
             options={[
               { value: 'today', label: 'Today' },
               { value: 'week', label: 'This Week' },
@@ -251,12 +234,11 @@ export default function SectionTabs({ title, type }: SectionTabsProps) {
             compactOnTwo
           />
         </Header>
-
         <TabsContent value="today">
-          <TrendingCarousel timeWindow="day" />
+          <FeedCarousel feed={feeds.trending('day')} section={section} tab="today" />
         </TabsContent>
         <TabsContent value="week">
-          <TrendingCarousel timeWindow="week" />
+          <FeedCarousel feed={feeds.trending('week')} section={section} tab="week" />
         </TabsContent>
       </Tabs>
     );
@@ -264,100 +246,59 @@ export default function SectionTabs({ title, type }: SectionTabsProps) {
 
   if (type === 'latest-trailers') {
     return (
-      <Tabs value={latestValue} onValueChange={handleLatestChange} className="w-full">
+      <Tabs value={latestValue} onValueChange={(v) => setLatestValue(v as LatestTab)} className="w-full">
         <Header>
           <SwitchPills
             value={latestValue}
-            onValueChange={handleLatestChange}
+            onValueChange={(v) => setLatestValue(v as LatestTab)}
             options={[
-              { value: 'popular', label: 'Popular' },
+              { value: 'theater', label: 'In Theaters' },
+              { value: 'upcoming', label: 'Coming Soon' },
               { value: 'streaming', label: 'Streaming' },
               { value: 'tv', label: 'On TV' },
-              { value: 'rent', label: 'For Rent' },
-              // { value: 'theater', label: 'In Theaters' },
             ]}
           />
         </Header>
-
-        <TabsContent value="popular">
-          <PopularCarousel />
-        </TabsContent>
-        <TabsContent value="streaming">
-          <DiscoverCarousel
-            mediaType="movie"
-            params={{ with_watch_monetization_types: 'flatrate' }}
-          />
-        </TabsContent>
-        <TabsContent value="tv">
-          <AiringTodayCarousel />
-        </TabsContent>
-        <TabsContent value="rent">
-          <DiscoverCarousel
-            mediaType="movie"
-            params={{ with_watch_monetization_types: 'rent' }}
-          />
-        </TabsContent>
-        <TabsContent value="theater">
-          <NowPlayingCarousel />
-        </TabsContent>
+        {(Object.keys(feeds.latest) as LatestTab[]).map((tab) => (
+          <TabsContent key={tab} value={tab}>
+            <FeedCarousel feed={feeds.latest[tab]} section={section} tab={tab} />
+          </TabsContent>
+        ))}
       </Tabs>
     );
   }
 
   if (type === 'popular') {
     return (
-      <Tabs value={popularValue} onValueChange={handlePopularChange} className="w-full">
+      <Tabs value={popularValue} onValueChange={(v) => setPopularValue(v as PopularTab)} className="w-full">
         <Header>
           <SwitchPills
             value={popularValue}
-            onValueChange={handlePopularChange}
+            onValueChange={(v) => setPopularValue(v as PopularTab)}
             options={[
               { value: 'streaming', label: 'Streaming' },
-              { value: 'tv', label: 'On TV' },
               { value: 'rent', label: 'For Rent' },
-              { value: 'theater', label: 'Theaters' },
+              { value: 'tv', label: 'On TV' },
+              { value: 'topRated', label: 'Top Rated' },
             ]}
           />
         </Header>
-
-        <TabsContent value="streaming">
-          <DiscoverCarousel
-            mediaType="movie"
-            params={{
-              with_watch_monetization_types: 'flatrate',
-              sort_by: 'popularity.desc',
-            }}
-          />
-        </TabsContent>
-        <TabsContent value="tv">
-          <OnTheAirCarousel />
-        </TabsContent>
-        <TabsContent value="rent">
-          <DiscoverCarousel
-            mediaType="movie"
-            params={{
-              with_watch_monetization_types: 'rent',
-              sort_by: 'popularity.desc',
-            }}
-          />
-        </TabsContent>
-        <TabsContent value="theater">
-          <DiscoverCarousel
-            mediaType="movie"
-            params={{ with_release_type: '3', sort_by: 'popularity.desc' }}
-          />
-        </TabsContent>
+        {(Object.keys(feeds.popular) as PopularTab[]).map((tab) => (
+          <TabsContent key={tab} value={tab}>
+            <FeedCarousel feed={feeds.popular[tab]} section={section} tab={tab} />
+          </TabsContent>
+        ))}
       </Tabs>
     );
   }
 
   // free-to-watch
   return (
-    <Tabs value={freeValue} onValueChange={handleFreeChange} className="w-full">
+    <Tabs value={freeValue} onValueChange={(v) => setFreeValue(v as FreeTab)} className="w-full">
       <Header>
         <SwitchPills
           value={freeValue}
-          onValueChange={handleFreeChange}
+          onValueChange={(v) => setFreeValue(v as FreeTab)}
           options={[
             { value: 'movies', label: 'Movies' },
             { value: 'tv', label: 'TV' },
@@ -365,19 +306,11 @@ export default function SectionTabs({ title, type }: SectionTabsProps) {
           compactOnTwo
         />
       </Header>
-
       <TabsContent value="movies">
-        <DiscoverCarousel
-          mediaType="movie"
-          params={{ with_watch_monetization_types: 'free' }}
-        />
+        <FeedCarousel feed={feeds.free.movies} section={section} tab="movies" />
       </TabsContent>
       <TabsContent value="tv">
-        {/* Accept "tvs" for app routing, call API with "tv" */}
-        <DiscoverCarousel
-          mediaType="tvs"
-          params={{ with_watch_monetization_types: 'free' }}
-        />
+        <FeedCarousel feed={feeds.free.tv} section={section} tab="tv" />
       </TabsContent>
     </Tabs>
   );

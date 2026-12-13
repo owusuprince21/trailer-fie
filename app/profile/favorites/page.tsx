@@ -95,7 +95,7 @@ export default function FavoritesPage() {
         <Navbar />
         <div className="max-w-3xl mx-auto p-6 text-center">
           <p className="text-white/80 mb-4">Sign in to see your favorites.</p>
-          <Button onClick={() => signInWithGoogle()} className="bg-sky-600 hover:bg-sky-700">Sign in</Button>
+          <Button onClick={() => signInWithGoogle()} variant="brand">Sign in</Button>
         </div>
       </div>
     );
@@ -116,11 +116,11 @@ export default function FavoritesPage() {
 
           <div className="flex items-center gap-2">
             {count > 0 && (
-              <Button variant="outline" className="border-white/20 bg-white/10 text-white hover:bg-white" onClick={clearAll}>
+              <Button variant="glass" onClick={clearAll}>
                 Clear All
               </Button>
             )}
-            <Button asChild variant="outline" className="border-white/20 bg-white/10 text-white hover:bg-white">
+            <Button asChild variant="glass">
               <Link href="/profile">Back to Profile</Link>
             </Button>
           </div>

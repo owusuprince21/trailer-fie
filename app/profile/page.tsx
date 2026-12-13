@@ -181,7 +181,7 @@ export default function ProfilePage() {
             Track your watchlist, ratings, favorites, lists and trailers you watch.
           </p>
           <div className="mt-6">
-            <Button onClick={handleSignIn} className="bg-sky-600 hover:bg-sky-700">
+            <Button onClick={handleSignIn} variant="brand">
               Continue with Google
             </Button>
           </div>

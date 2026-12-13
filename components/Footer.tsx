@@ -211,7 +211,7 @@ export default function Footer() {
             <span className="block sm:inline">
               Developed by{' '}
               <a
-                href="https://owusu-portfolio-site.vercel.app"
+                href="https://owusu-portfolio-site.netlify.app"
                 target="_blank"
                 rel="noopener noreferrer"
                 className=" hover:text-white"

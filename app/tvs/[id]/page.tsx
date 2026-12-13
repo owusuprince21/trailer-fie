@@ -59,11 +59,11 @@ function CompactCastCard({ person }: { person: any }) {
   const badge = person?.credit_kind === 'crew' ? person?.department || 'Crew' : 'Cast';
 
   return (
-    <a
+    <Link
       href={`/person/${person.id}`}
-      className="group overflow-hidden rounded-lg border border-white/10 bg-white/5 shadow-md transition hover:-translate-y-1 hover:bg-white/10 hover:shadow-xl"
+      className="group block overflow-hidden rounded-lg border border-white/10 bg-white/5 shadow-md transition hover:-translate-y-1 hover:bg-white/10 hover:shadow-xl"
     >
-      <div className="relative aspect-2/3 bg-gray-200">
+      <div className="relative aspect-2/3 bg-white/5">
         <Image
           src={!imageError && person.profile_path ? getImageUrl(person.profile_path, 'w342') : '/person-placeholder.svg'}
           alt={name}
@@ -84,7 +84,7 @@ function CompactCastCard({ person }: { person: any }) {
           {role}
         </p>
       </div>
-    </a>
+    </Link>
   );
 }
 
@@ -728,8 +728,8 @@ useEffect(() => {
                     onError={handleImageError}
                   />
                 ) : (
-                  <div className="w-full h-full bg-gray-200 flex items-center justify-center">
-                    <span className="text-gray-500">No Image</span>
+                  <div className="flex h-full w-full items-center justify-center bg-white/5">
+                    <span className="text-gray-400">No Image</span>
                   </div>
                 )}
               </div>
@@ -768,7 +768,7 @@ useEffect(() => {
                   <div className="relative w-16 h-16">
                     <svg className="w-16 h-16 transform -rotate-90" viewBox="0 0 36 36">
                       <path
-                        className="text-gray-600"
+                        className="text-gray-400"
                         stroke="currentColor"
                         strokeWidth="3"
                         fill="transparent"

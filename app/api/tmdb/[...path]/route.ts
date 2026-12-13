@@ -10,6 +10,8 @@ type Rule = {
   pattern: RegExp;
   /** Params always applied (override the caller's). */
   fixed?: Record<string, string>;
+  /** Params applied only when the caller omits them. */
+  defaults?: Record<string, string>;
   /** Query params forwarded from the caller. */
   forward?: string[];
   revalidate?: number;
@@ -33,6 +35,8 @@ const RULES: Rule[] = [
   { pattern: /^genre\/(movie|tv)\/list$/, forward: ['language'], revalidate: 86400 },
   {
     pattern: /^discover\/(movie|tv)$/,
+    // watch_region is required for TMDB to honour the watch-provider/monetization filters
+    defaults: { watch_region: 'US', include_adult: 'false' },
     forward: [
       ...COMMON,
       'sort_by',
@@ -41,7 +45,22 @@ const RULES: Rule[] = [
       'with_original_language',
       'with_keywords',
       'with_people',
+      'with_watch_monetization_types',
+      'with_watch_providers',
+      'watch_region',
+      'with_release_type',
+      'with_companies',
+      'with_networks',
+      'with_status',
+      'with_runtime.gte',
+      'with_runtime.lte',
       'primary_release_year',
+      'release_date.gte',
+      'release_date.lte',
+      'air_date.gte',
+      'air_date.lte',
+      'vote_average.lte',
+      'timezone',
       'first_air_date_year',
       'primary_release_date.gte',
       'primary_release_date.lte',
@@ -80,7 +99,7 @@ export async function GET(
   }
 
   try {
-    const data = await tmdbFetch(`/${joined}`, { ...query, ...rule.fixed }, { revalidate: rule.revalidate });
+    const data = await tmdbFetch(`/${joined}`, { ...rule.defaults, ...query, ...rule.fixed }, { revalidate: rule.revalidate });
     return NextResponse.json(data);
   } catch (err) {
     const status = err instanceof TmdbError ? err.status : 500;

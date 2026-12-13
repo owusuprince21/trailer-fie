@@ -74,7 +74,7 @@ export default function WatchlistPage() {
     return (
       <div className="max-w-3xl mx-auto p-6 text-center">
         <p className="text-white/80 mb-4">Sign in to see your watchlist.</p>
-        <Button onClick={() => signInWithGoogle()} className="bg-sky-600 hover:bg-sky-700">
+        <Button onClick={() => signInWithGoogle()} variant="brand">
           Sign in
         </Button>
       </div>
@@ -95,8 +95,7 @@ export default function WatchlistPage() {
         </h1>
         <Button
           asChild
-          variant="outline"
-          className="border-white/20 bg-white/10 text-white hover:bg-white"
+          variant="glass"
         >
           <Link href="/profile">Back to Profile</Link>
         </Button>

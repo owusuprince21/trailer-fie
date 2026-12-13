@@ -220,10 +220,34 @@ const base = { staleTime: QUERY_STALE_TIME, gcTime: QUERY_GC_TIME } as const;
 export const q = {
   trending: (media: Media, window: 'day' | 'week') =>
     queryOptions({ ...base, queryKey: ['tmdb', 'trending', media, window], queryFn: ({ signal }) => tmdb(`trending/${media}/${window}`, undefined, signal) }),
-  list: (media: Media, list: string) =>
-    queryOptions({ ...base, queryKey: ['tmdb', media, 'list', list], queryFn: ({ signal }) => tmdb(`${media}/${list}`, undefined, signal) }),
-  discover: (media: Media, params: Params = {}) =>
-    queryOptions({ ...base, queryKey: ['tmdb', 'discover', media, params], queryFn: ({ signal }) => tmdb(`discover/${media}`, params, signal), placeholderData: (prev) => prev }),
+  /** TMDB list endpoint. `pages` > 1 merges consecutive pages (used where later de-duplication thins the list). */
+  list: (media: Media, list: string, pages = 1) =>
+    queryOptions({
+      ...base,
+      queryKey: pages > 1 ? ['tmdb', media, 'list', list, pages] : ['tmdb', media, 'list', list],
+      queryFn: async ({ signal }) => {
+        if (pages === 1) return tmdb(`${media}/${list}`, undefined, signal);
+        const all = await Promise.all(
+          Array.from({ length: pages }, (_, i) => tmdb(`${media}/${list}`, { page: i + 1 }, signal))
+        );
+        return { ...all[0], results: all.flatMap((r) => r.results ?? []) };
+      },
+    }),
+  /** TMDB discover. `pages` > 1 merges consecutive pages (for feeds that get thinned by de-duplication). */
+  discover: (media: Media, params: Params = {}, pages = 1) =>
+    queryOptions({
+      ...base,
+      queryKey: pages > 1 ? ['tmdb', 'discover', media, params, pages] : ['tmdb', 'discover', media, params],
+      queryFn: async ({ signal }) => {
+        if (pages === 1) return tmdb(`discover/${media}`, params, signal);
+        const start = Number(params.page ?? 1);
+        const all = await Promise.all(
+          Array.from({ length: pages }, (_, i) => tmdb(`discover/${media}`, { ...params, page: start + i }, signal))
+        );
+        return { ...all[0], results: all.flatMap((r) => r.results ?? []) };
+      },
+      placeholderData: (prev) => prev,
+    }),
   genres: (media: Media = 'movie') =>
     queryOptions({ ...base, staleTime: Infinity, queryKey: ['tmdb', 'genres', media], queryFn: ({ signal }) => tmdb<{ genres: { id: number; name: string }[] }>(`genre/${media}/list`, { language: 'en-US' }, signal) }),
   details: (media: Media, id: number) =>
