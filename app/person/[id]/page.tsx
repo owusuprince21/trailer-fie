@@ -299,10 +299,10 @@ export default function PersonDetailPage() {
     return (
       <div className="min-h-screen">
         <Navbar />
-        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 mt-[25px]">
+        <section className="max-w-7xl mx-auto px-4 pb-10 pt-24 sm:px-6 lg:px-8 lg:pt-[4.5rem]">
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-10">
             {/* LEFT: Profile + Social + Personal Info (skeleton) */}
-            <aside className="lg:sticky lg:top-24 lg:col-span-1 lg:self-start">
+            <aside className="lg:sticky lg:top-[4.5rem] lg:col-span-1 lg:self-start">
               <Skel className="relative aspect-2/3 w-full max-w-sm mx-auto rounded-xl shadow-2xl" />
               <div className="flex items-center gap-4 mt-5">
                 {Array.from({ length: 5 }).map((_, i) => (
@@ -390,10 +390,10 @@ export default function PersonDetailPage() {
     <div className="min-h-screen">
       <Navbar />
 
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 mt-[25px]">
+      <section className="max-w-7xl mx-auto px-4 pb-10 pt-24 sm:px-6 lg:px-8 lg:pt-[4.5rem]">
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-10">
           {/* LEFT: Profile + Social + Personal Info */}
-          <aside className="lg:sticky lg:top-24 lg:col-span-1 lg:self-start">
+          <aside className="lg:sticky lg:top-[4.5rem] lg:col-span-1 lg:self-start">
             {/* Profile */}
             <div className="relative aspect-2/3 w-full max-w-sm mx-auto overflow-hidden rounded-xl shadow-2xl bg-white/5">
               {!profileImageError && person.profile_path ? (
@@ -558,7 +558,7 @@ export default function PersonDetailPage() {
           {/* RIGHT: Name, Bio, Known For, Acting */}
           <main className="lg:col-span-2">
             {/* Name */}
-            <h1 className="text-3xl sm:text-4xl font-bold text-white">{person.name}</h1>
+            <h1 className="text-3xl font-bold leading-tight text-white sm:text-4xl">{person.name}</h1>
 
             {/* Biography */}
             {person.biography && (
