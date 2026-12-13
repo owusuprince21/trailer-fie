@@ -1,6 +1,7 @@
 'use client';
 export const dynamic = 'force-dynamic';
 
+import { PosterFallback } from '@/components/PosterFallback';
 import { useEffect, useMemo, useState } from 'react';
 import { useParams, useSearchParams } from 'next/navigation';
 import Image from 'next/image';
@@ -127,9 +128,7 @@ export default function GenrePage() {
                           className="object-cover"
                         />
                       ) : (
-                        <div className="flex h-full items-center justify-center text-white/60 text-xs">
-                          No Image
-                        </div>
+                        <PosterFallback />
                       )}
                     </div>
                     <div className="p-2 mt-auto">

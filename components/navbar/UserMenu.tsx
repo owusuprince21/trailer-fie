@@ -19,9 +19,9 @@ import { PROFILE_LINKS } from './nav-data';
 export function UserAvatar({ user, className }: { user: FirebaseUser; className: string }) {
   return (
     <Avatar className={className}>
-      <AvatarImage src={user.photoURL || ''} alt={user.displayName || 'User'} />
+      <AvatarImage src={user.photoURL || undefined} alt={user.displayName || 'User'} referrerPolicy="no-referrer" />
       <AvatarFallback className="bg-white/10 text-white">
-        <User className="h-4 w-4" />
+        <User className="h-1/2 w-1/2" />
       </AvatarFallback>
     </Avatar>
   );

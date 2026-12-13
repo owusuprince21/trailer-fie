@@ -1,5 +1,6 @@
 'use client';
 
+import { PersonFallback } from '@/components/PersonFallback';
 import { useState, useRef } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -73,7 +74,7 @@ export default function PersonCard({ person }: PersonCardProps) {
               priority={false}
             />
           ) : (
-            <Image src="/person-placeholder.svg" alt={name} fill className="object-cover" sizes="(max-width: 768px) 50vw, 20vw" />
+            <PersonFallback />
           )}
 
           {/* Hover overlay */}

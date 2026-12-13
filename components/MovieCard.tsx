@@ -1,5 +1,6 @@
 'use client';
 
+import { PosterFallback } from '@/components/PosterFallback';
 import { useRef, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -83,9 +84,7 @@ export default function MovieCard({ movie, mediaType }: MovieCardProps) {
               onError={() => setImageError(true)}
             />
           ) : (
-            <div className="flex h-full w-full items-center justify-center bg-white/5">
-              <span className="text-sm text-gray-400">No Image</span>
-            </div>
+            <PosterFallback />
           )}
 
           {isHovered && (

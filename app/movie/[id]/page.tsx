@@ -1,6 +1,8 @@
 'use client';
 export const dynamic = 'force-dynamic';
 
+import { PosterFallback } from '@/components/PosterFallback';
+import { PersonFallback } from '@/components/PersonFallback';
 import { useParams } from 'next/navigation';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -66,14 +68,18 @@ function CompactCastCard({ person }: { person: any }) {
       className="group block overflow-hidden rounded-lg border border-white/10 bg-white/5 shadow-md transition hover:-translate-y-1 hover:bg-white/10 hover:shadow-xl"
     >
       <div className="relative aspect-2/3 bg-white/5">
-        <Image
-          src={!imageError && person.profile_path ? getImageUrl(person.profile_path, 'w342') : '/person-placeholder.svg'}
-          alt={name}
-          fill
-          sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 14vw"
-          className="object-cover transition duration-300 group-hover:scale-105"
-          onError={() => setImageError(true)}
-        />
+        {!imageError && person.profile_path ? (
+          <Image
+            src={getImageUrl(person.profile_path, 'w342')}
+            alt={name}
+            fill
+            sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 14vw"
+            className="object-cover transition duration-300 group-hover:scale-105"
+            onError={() => setImageError(true)}
+          />
+        ) : (
+          <PersonFallback />
+        )}
         <span className="absolute left-2 top-2 rounded-full bg-black/65 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-white">
           {badge}
         </span>
@@ -186,13 +192,7 @@ function ContributorLeaderboard({ crew = [] }: { crew?: any[] }) {
                   className="object-cover"
                 />
               ) : (
-                <Image
-                  src="/person-placeholder.svg"
-                  alt={person.name}
-                  fill
-                  sizes="48px"
-                  className="object-cover"
-                />
+                <PersonFallback />
               )}
             </div>
             <div className="min-w-0">
@@ -628,9 +628,7 @@ if (!user) {
                     onError={handleImageError}
                   />
                 ) : (
-                  <div className="flex h-full w-full items-center justify-center bg-white/5">
-                    <span className="text-gray-400">No Image</span>
-                  </div>
+                  <PosterFallback />
                 )}
               </div>
             </div>

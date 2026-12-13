@@ -1,5 +1,7 @@
 'use client';
 export const dynamic = 'force-dynamic'
+import { PosterFallback } from '@/components/PosterFallback';
+import { PersonFallback } from '@/components/PersonFallback';
 import { useParams } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -155,9 +157,7 @@ function KnownForScroller({ items }: { items: Array<CastCredit | CrewCredit> }) 
                       className="object-cover transition duration-300 group-hover:scale-105"
                     />
                   ) : (
-                    <div className="flex h-full items-center justify-center px-2 text-center text-xs text-white/50">
-                      No Image
-                    </div>
+                    <PosterFallback />
                   )}
                 </div>
                 <p className="mt-2 line-clamp-2 min-h-10 text-center text-sm leading-snug text-white/90 group-hover:text-sky-300">
@@ -396,19 +396,19 @@ export default function PersonDetailPage() {
           <aside className="lg:sticky lg:top-24 lg:col-span-1 lg:self-start">
             {/* Profile */}
             <div className="relative aspect-2/3 w-full max-w-sm mx-auto overflow-hidden rounded-xl shadow-2xl bg-white/5">
-              <Image
-                src={
-                  !profileImageError && person.profile_path
-                    ? getImageUrl(person.profile_path, 'w500')
-                    : '/person-placeholder.svg'
-                }
-                alt={person.name}
-                fill
-                loading="eager"
-                sizes="(max-width: 1024px) 384px, 33vw"
-                className="object-cover"
-                onError={() => setProfileImageError(true)}
-              />
+              {!profileImageError && person.profile_path ? (
+                <Image
+                  src={getImageUrl(person.profile_path, 'w500')}
+                  alt={person.name}
+                  fill
+                  loading="eager"
+                  sizes="(max-width: 1024px) 384px, 33vw"
+                  className="object-cover"
+                  onError={() => setProfileImageError(true)}
+                />
+              ) : (
+                <PersonFallback iconClassName="max-h-40 max-w-40" />
+              )}
             </div>
 
             {/* Social icons */}
@@ -628,16 +628,16 @@ export default function PersonDetailPage() {
                   return (
                     <div
                       key={c.credit_id ?? `${c.media_type}-${c.id}-${title}-${index}`}
-                      className="border-b border-white/10 p-4 last:border-b-0 sm:p-5"
+                      className="border-b border-white/10 p-4 transition-colors last:border-b-0 hover:bg-white/5 sm:p-5"
                     >
                       <div className="flex items-start gap-4 sm:gap-6">
                         <div className="w-12 shrink-0 text-sm text-gray-400">{year}</div>
                         <BadgeCheck className="mt-0.5 h-4 w-4 shrink-0 text-gray-400" />
                         <div className="flex-1">
-                          <Link href={href} className="font-bold text-gray-950 hover:underline">
+                          <Link href={href} className="font-semibold text-white underline-offset-4 transition-colors hover:text-sky-300 hover:underline">
                             {title}
                           </Link>
-                          <div className="mt-1 text-sm text-gray-400">{role || '—'}</div>
+                          <div className="mt-1 text-sm text-gray-300">{role || '—'}</div>
                         </div>
                       </div>
                     </div>

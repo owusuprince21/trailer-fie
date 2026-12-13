@@ -1,5 +1,7 @@
 'use client';
 export const dynamic = 'force-dynamic'
+import { PosterFallback } from '@/components/PosterFallback';
+import { PersonFallback } from '@/components/PersonFallback';
 import { Suspense, useMemo, useState, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -301,6 +303,7 @@ function SearchPageContent() {
                     key={`person-${p.id}`}
                     href={`/person/${p.id}`}
                     imagePath={p.profile_path}
+                    person
                     title={p.name || 'Unknown'}
                     subtitle={p.known_for_department || ''}
                     overview={undefined}
@@ -353,12 +356,14 @@ function ResultCard({
   title,
   subtitle,
   overview,
+  person,
 }: {
   href: string;
   imagePath?: string | null;
   title: string;
   subtitle?: string;
   overview?: string;
+  person?: boolean;
 }) {
   return (
     <Link href={href} className="block">
@@ -368,9 +373,11 @@ function ResultCard({
             {imagePath ? (
               <Image src={getImageUrl(imagePath, 'w185')} alt={title} fill className="object-cover" />
             ) : (
-              <div className="w-full h-full flex items-center justify-center text-xs text-gray-400 bg-white/10">
-                No Image
-              </div>
+              person ? (
+                <PersonFallback iconClassName="max-h-12 max-w-12" />
+              ) : (
+                <PosterFallback />
+              )
             )}
           </div>
           <div className="flex-1 min-w-0">

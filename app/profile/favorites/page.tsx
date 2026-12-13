@@ -1,5 +1,6 @@
 'use client';
 
+import { PosterFallback } from '@/components/PosterFallback';
 import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -149,7 +150,7 @@ export default function FavoritesPage() {
                           sizes="(max-width: 640px) 50vw, (max-width: 1024px) 25vw, 200px"
                         />
                       ) : (
-                        <div className="w-full h-full grid place-items-center text-sm text-white/60">No Image</div>
+                        <PosterFallback />
                       )}
                     </div>
                   </Link>

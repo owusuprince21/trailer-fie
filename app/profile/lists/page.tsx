@@ -1,5 +1,6 @@
 'use client';
 
+import { PosterFallback } from '@/components/PosterFallback';
 import { useEffect, useState, useCallback } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -125,7 +126,7 @@ export default function ListsPage() {
                         className="object-cover"
                       />
                     ) : (
-                      <div className="flex items-center justify-center h-full text-white/60">No Image</div>
+                      <PosterFallback />
                     )}
                   </div>
                 </Link>

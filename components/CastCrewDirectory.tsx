@@ -1,5 +1,6 @@
 'use client';
 
+import { PersonFallback } from '@/components/PersonFallback';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowLeft, Clapperboard, Users } from 'lucide-react';
@@ -43,7 +44,7 @@ function PersonAvatar({
           className="object-cover"
         />
       ) : (
-        <Image src="/person-placeholder.svg" alt={name} fill sizes="96px" className="object-cover" />
+        <PersonFallback />
       )}
     </div>
   );

@@ -11,6 +11,7 @@ export type Suggestion = {
   title: string;
   subtitle: string;
   image: string | null;
+  person?: boolean;
   href: string;
 };
 
@@ -59,6 +60,7 @@ export function useSearchSuggest(containerRef: RefObject<HTMLElement | null>) {
           title: r.name ?? 'Unknown',
           subtitle: ['Person', r.known_for_department].filter(Boolean).join(' · '),
           image: r.profile_path ? getImageUrl(r.profile_path, 'w92') : null,
+          person: true,
           href: `/person/${r.id}`,
         });
       }

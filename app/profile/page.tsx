@@ -1,5 +1,6 @@
 'use client';
 
+import { PosterFallback } from '@/components/PosterFallback';
 import { useEffect, useState, useCallback, useMemo } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -543,7 +544,7 @@ function MovieCard({ item }: { item: PreviewItem }) {
               className="object-cover"
             />
           ) : (
-            <div className="flex h-full items-center justify-center text-white/60">No Image</div>
+            <PosterFallback />
           )}
         </div>
         <div className="p-2">
@@ -672,9 +673,7 @@ function SmallMovieCard({
               draggable={false}
             />
           ) : (
-            <div className="flex h-full items-center justify-center text-white/60 text-xs">
-              No Image
-            </div>
+            <PosterFallback />
           )}
         </div>
         <div className="p-2">

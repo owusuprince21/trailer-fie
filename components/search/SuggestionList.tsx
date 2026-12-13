@@ -1,7 +1,8 @@
 'use client';
 
 import Image from 'next/image';
-import { Search } from 'lucide-react';
+import { Film, Search } from 'lucide-react';
+import { PersonFallback } from '@/components/PersonFallback';
 import { cn } from '@/lib/utils';
 import type { SearchSuggest } from './use-search-suggest';
 
@@ -31,8 +32,14 @@ export function SuggestionList({ s, id, className }: { s: SearchSuggest; id: str
               )}
             >
               <span className="relative h-12 w-8 shrink-0 overflow-hidden rounded bg-white/5">
-                {item.image && (
+                {item.image ? (
                   <Image src={item.image} alt="" fill sizes="32px" className="object-cover" />
+                ) : item.person ? (
+                  <PersonFallback />
+                ) : (
+                  <span className="absolute inset-0 flex items-center justify-center text-slate-500">
+                    <Film className="h-4 w-4" />
+                  </span>
                 )}
               </span>
               <span className="min-w-0">
