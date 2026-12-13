@@ -25,7 +25,7 @@ A Next.js 14+ frontend application for browsing movie trailers and discussing th
 
 1. Install dependencies:
 ```bash
-npm install
+pnpm install
 ```
 
 2. Copy environment variables:
@@ -40,7 +40,7 @@ cp .env.local.example .env.local
 
 4. Run the development server:
 ```bash
-npm run dev
+pnpm dev
 ```
 
 ## Environment Variables
@@ -96,6 +96,6 @@ All TMDB API calls are proxied through Next.js API routes to keep the API key se
 ## Building for Production
 
 ```bash
-npm run build
-npm start
+pnpm build
+pnpm start
 ```
