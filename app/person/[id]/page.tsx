@@ -12,7 +12,7 @@ import {
   usePersonCombinedCredits,
   usePersonExternalIds,
   usePersonSummary,
-} from '@/lib/swr';
+} from '@/lib/queries';
 import { getImageUrl, formatDate } from '@/lib/tmdb';
 import {
   Award,

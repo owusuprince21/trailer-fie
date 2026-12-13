@@ -11,7 +11,7 @@ import {
   useTopRated,
   useNowPlaying, // used for "Airing Today" (movies analogue)
   useUpcoming,   // used for "On TV" (movies analogue)
-} from '@/lib/swr';
+} from '@/lib/queries';
 
 type MoviesCategory = 'popular' | 'airing-today' | 'on-tv' | 'top-rated';
 

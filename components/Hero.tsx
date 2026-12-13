@@ -6,7 +6,7 @@ import { Search } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { usePopular, useMovieVideos } from '@/lib/swr';
+import { usePopular, useMovieVideos } from '@/lib/queries';
 import { getBackdropUrl } from '@/lib/tmdb';
 
 export default function Hero() {

@@ -11,6 +11,7 @@ const Navbar = NextDynamic(() => import('@/components/Navbar'), { ssr: false });
 import Footer from '@/components/Footer';
 import { Button } from '@/components/ui/button';
 import { getImageUrl } from '@/lib/tmdb';
+import { useDiscover } from '@/lib/queries';
 
 type TMDBMovie = {
   id: number;
@@ -59,40 +60,19 @@ export default function GenrePage() {
   const name = sp.get('name') || 'Movies';
 
   const [page, setPage] = useState(1);
-  const [totalPages, setTotalPages] = useState(1);
-  const [items, setItems] = useState<TMDBMovie[]>([]);
-  const [loading, setLoading] = useState(false);
+  const { data, isFetching: loading } = useDiscover('movie', {
+    with_genres: id,
+    page,
+    sort_by: 'popularity.desc',
+    include_adult: false,
+  });
+  const items: TMDBMovie[] = Array.isArray(data?.results) ? data.results : [];
+  const totalPages = Math.min(Number(data?.total_pages || 1), 500);
 
   // Reset to page 1 when the genre changes
   useEffect(() => {
     setPage(1);
   }, [id]);
-
-  useEffect(() => {
-    let alive = true;
-
-    async function load() {
-      if (!id) return;
-      setLoading(true);
-      try {
-        const res = await fetch(
-          `/api/tmdb/discover?genre=${encodeURIComponent(String(id))}&page=${page}`
-        );
-        const json = await res.json();
-        if (!alive) return;
-
-        setItems(Array.isArray(json?.results) ? json.results : []);
-        setTotalPages(Number(json?.total_pages || 1));
-      } finally {
-        if (alive) setLoading(false);
-      }
-    }
-
-    load();
-    return () => {
-      alive = false;
-    };
-  }, [id, page]);
 
   const title = useMemo(() => `${name}`, [name]);
 

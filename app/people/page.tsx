@@ -9,8 +9,7 @@ import PersonCard from '@/components/PersonCard';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
-import { usePopularPeople } from '@/lib/swr';
-import { tmdbApi } from '@/lib/tmdb';
+import { usePopularPeople, useSearchPeople } from '@/lib/queries';
 
 interface PeopleResults {
   results: any[];
@@ -18,34 +17,22 @@ interface PeopleResults {
 
 export default function PeoplePage() {
   const [searchQuery, setSearchQuery] = useState('');
-  const [searchResults, setSearchResults] = useState<PeopleResults | null>(null);
-  const [isSearching, setIsSearching] = useState(false);
+  const [submittedQuery, setSubmittedQuery] = useState('');
 
   const { data: popularPeople, isLoading } = usePopularPeople();
+  const { data: searchResults, isFetching: isSearching } = useSearchPeople(submittedQuery);
 
-  const handleSearch = async (e: React.FormEvent) => {
+  const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!searchQuery.trim()) return;
-
-    setIsSearching(true);
-    try {
-      const results = await tmdbApi.searchMulti(searchQuery);
-      const peopleResults =
-        results.results?.filter((item: any) => item.media_type === 'person') || [];
-      setSearchResults({ results: peopleResults });
-    } catch (error) {
-      console.error('Search error:', error);
-    } finally {
-      setIsSearching(false);
-    }
+    setSubmittedQuery(searchQuery.trim());
   };
 
   const clearSearch = () => {
     setSearchQuery('');
-    setSearchResults(null);
+    setSubmittedQuery('');
   };
 
-  const displayPeople = searchResults || popularPeople;
+  const displayPeople = submittedQuery ? searchResults : popularPeople;
   const showSkeleton = isLoading || isSearching;
 
   return (

@@ -11,7 +11,7 @@ import {
   useNowPlaying,
   useAiringToday,
   useOnTheAir,
-} from '@/lib/swr';
+} from '@/lib/queries';
 
 /* =============================== Types =============================== */
 

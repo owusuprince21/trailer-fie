@@ -11,7 +11,7 @@ import {
   useTopRated,
   useAiringToday,
   useOnTheAir,
-} from '@/lib/swr';
+} from '@/lib/queries';
 
 type TVCategory = 'popular' | 'airing-today' | 'on-tv' | 'top-rated';
 

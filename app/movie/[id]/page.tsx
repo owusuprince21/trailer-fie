@@ -25,7 +25,7 @@ import {
   useMovieImages,
   useMovieVideos,
   useMovieRecommendations,
-} from '@/lib/swr';
+} from '@/lib/queries';
 
 import {
   getImageUrl,

@@ -13,7 +13,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Badge } from '@/components/ui/badge';
-import { buildQuery, EventsResponse, jsonFetcher, queryKeys, useEvents } from '@/lib/swr';
+import { EventsResponse, q, useEvents } from '@/lib/queries';
 import { prefetchEvent } from '@/lib/prefetch';
 
 const Navbar = NextDynamic(() => import('@/components/Navbar'), { ssr: false });
@@ -171,11 +171,7 @@ export default function EventsPage() {
     };
 
     try {
-      const data = await queryClient.fetchQuery<EventsResponse>({
-        queryKey: queryKeys.events(params),
-        queryFn: () => jsonFetcher(`/api/events${buildQuery(params)}`),
-        staleTime: 1000 * 60 * 30,
-      });
+      const data: EventsResponse = await queryClient.fetchQuery(q.events(params));
       setEvents((current) => [...current, ...(data.events ?? [])]);
       setPage(data.page?.number ?? page + 1);
       setTotalPages(data.page?.totalPages ?? totalPages);

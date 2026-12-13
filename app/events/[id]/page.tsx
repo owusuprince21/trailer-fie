@@ -22,7 +22,7 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
 import type { MovieEvent } from '@/lib/events';
-import { useEventDetails } from '@/lib/swr';
+import { useEventDetails } from '@/lib/queries';
 
 const Navbar = NextDynamic(() => import('@/components/Navbar'), { ssr: false });
 

@@ -35,6 +35,7 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { cn } from '@/lib/utils';
+import { useGenres } from '@/lib/queries';
 import { createPortal } from 'react-dom';
 
 /* ---------------- Prefetch helper ---------------- */
@@ -112,8 +113,8 @@ export default function Navbar() {
   const [authInitialized, setAuthInitialized] = useState(false);
   const auth = getAuthClient();
 
-  const [genres, setGenres] = useState<Genre[]>([]);
-  const [genresLoading, setGenresLoading] = useState(false);
+  const { data: genreData, isLoading: genresLoading } = useGenres();
+  const genres = useMemo<Genre[]>(() => genreData?.genres ?? [], [genreData]);
 
   const genreItems = useMemo(
   () =>
@@ -123,26 +124,6 @@ export default function Navbar() {
     })),
   [genres]
 );
-
-// Genre 
-useEffect(() => {
-  let stop = false;
-  async function loadGenres() {
-    try {
-      const res = await fetch('/api/tmdb/genre', { credentials: 'same-origin' });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const json = await res.json();
-      if (!stop) setGenres(Array.isArray(json.genres) ? json.genres : []);
-    } catch (e) {
-      console.error('[genres] load failed:', e);
-      if (!stop) setGenres([]);
-    }
-  }
-  loadGenres();
-  return () => { stop = true; };
-}, []);
-
-
 
   // Subscribe FIRST, then finalize any pending redirect (prevents iOS race)
 useEffect(() => {

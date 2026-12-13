@@ -7,6 +7,8 @@ import { z } from 'zod';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { notify } from '@/lib/notify';
+import { useMutation } from '@tanstack/react-query';
+import { ApiError, apiPost } from '@/lib/api';
 
 const newsletterSchema = z.object({
   email: z.string().email('Please enter a valid email address'),
@@ -15,7 +17,6 @@ const newsletterSchema = z.object({
 type NewsletterForm = z.infer<typeof newsletterSchema>;
 
 export default function Newsletter() {
-  const [isSubmitting, setIsSubmitting] = useState(false);
   const [alreadySubscribed, setAlreadySubscribed] = useState(false);
 
   const {
@@ -27,51 +28,32 @@ export default function Newsletter() {
     resolver: zodResolver(newsletterSchema),
   });
 
-  const onSubmit = async (data: NewsletterForm) => {
-    setIsSubmitting(true);
-    try {
-      const response = await fetch('/api/newsletter/subscribe', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(data),
-      });
-
-      if (response.ok) {
+  const subscribe = useMutation({
+    mutationFn: (data: NewsletterForm) => apiPost('/api/newsletter/subscribe', data),
+    onSuccess: () => {
+      notify({ title: 'Subscribed!', description: "You've been added to our newsletter.", variant: 'success' });
+      reset();
+      setAlreadySubscribed(true);
+    },
+    onError: (error) => {
+      if (error instanceof ApiError && error.status === 409) {
         notify({
-          title: 'Subscribed!',
-          description: "You've been added to our newsletter.",
+          title: 'Already Subscribed',
+          description: 'You have already subscribed with this email.',
           variant: 'success',
         });
-        reset();
         setAlreadySubscribed(true);
-      } else {
-        const { error } = await response.json();
-        if (response.status === 409) {
-          notify({
-            title: 'Already Subscribed',
-            description: 'You have already subscribed with this email.',
-            variant: 'success',
-          });
-          setAlreadySubscribed(true);
-        } else {
-          notify({
-            title: 'Subscription failed',
-            description: error || 'Please try again later.',
-            variant: 'error',
-          });
-        }
+        return;
       }
-    } catch (error) {
-      console.error('Newsletter subscription error:', error);
       notify({
-        title: 'Error',
-        description: 'Something went wrong. Try again later.',
+        title: error instanceof ApiError ? 'Subscription failed' : 'Error',
+        description: error instanceof ApiError && error.message ? error.message : 'Something went wrong. Try again later.',
         variant: 'error',
       });
-    } finally {
-      setIsSubmitting(false);
-    }
-  };
+    },
+  });
+  const isSubmitting = subscribe.isPending;
+  const onSubmit = (data: NewsletterForm) => subscribe.mutate(data);
 
   return (
     <section className="bg-gradient-to-r from-blue-600 to-purple-600 py-16">

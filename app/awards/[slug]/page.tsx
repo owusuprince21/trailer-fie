@@ -8,7 +8,7 @@ import { ArrowLeft, Award, CalendarDays, Trophy } from 'lucide-react';
 import Footer from '@/components/Footer';
 import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
-import { AwardHighlight, useAwardDetails } from '@/lib/swr';
+import { AwardHighlight, useAwardDetails } from '@/lib/queries';
 
 const Navbar = NextDynamic(() => import('@/components/Navbar'), { ssr: false });
 

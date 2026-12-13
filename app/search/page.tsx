@@ -10,9 +10,9 @@ import Footer from '@/components/Footer';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { getImageUrl } from '@/lib/tmdb';
-import { useSearchMulti } from '@/lib/swr';
+import { useSearchMulti } from '@/lib/queries';
 import { Search as SearchIcon } from 'lucide-react';
-import type { MultiResult, SearchMultiResponse } from '@/lib/swr';
+import type { MultiResult, SearchMultiResponse } from '@/lib/queries';
 
 /* -------------------- tiny skeleton atoms -------------------- */
 function Skel({ className = '' }: { className?: string }) {

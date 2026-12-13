@@ -9,7 +9,7 @@ import { Award, CalendarDays, Trophy } from 'lucide-react';
 import Footer from '@/components/Footer';
 import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
-import { useAwards } from '@/lib/swr';
+import { useAwards } from '@/lib/queries';
 import { prefetchAward } from '@/lib/prefetch';
 
 const Navbar = NextDynamic(() => import('@/components/Navbar'), { ssr: false });

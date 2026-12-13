@@ -23,7 +23,7 @@ import {
   useTVImages,
   useTVVideos,
   useTVRecommendations,
-} from '@/lib/swr';
+} from '@/lib/queries';
 
 import {
   getImageUrl,

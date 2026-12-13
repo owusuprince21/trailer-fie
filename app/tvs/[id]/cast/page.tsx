@@ -5,7 +5,7 @@ import { useParams } from 'next/navigation';
 import NextDynamic from 'next/dynamic';
 import Footer from '@/components/Footer';
 import CastCrewDirectory from '@/components/CastCrewDirectory';
-import { useTVCredits, useTVDetails } from '@/lib/swr';
+import { useTVCredits, useTVDetails } from '@/lib/queries';
 
 const Navbar = NextDynamic(() => import('@/components/Navbar'), { ssr: false });
 

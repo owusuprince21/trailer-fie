@@ -14,11 +14,18 @@ import {
   type Auth,
 } from 'firebase/auth';
 
+const hasFirebaseConfig = Boolean(process.env.NEXT_PUBLIC_FIREBASE_API_KEY);
+
+if (!hasFirebaseConfig && typeof window !== 'undefined') {
+  console.warn('[firebase] NEXT_PUBLIC_FIREBASE_* not set: running signed-out, Google sign-in is disabled.');
+}
+
+// Placeholder values let the SDK initialise without keys so the rest of the app still works.
 const cfg = {
-  apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY!,
-  authDomain: process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN!,
-  projectId: process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID!,
-  appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID!,
+  apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY || 'missing-firebase-api-key',
+  authDomain: process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN || 'localhost',
+  projectId: process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID || 'missing-project',
+  appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID || 'missing-app-id',
 };
 
 const app = getApps().length ? getApps()[0] : initializeApp(cfg);
