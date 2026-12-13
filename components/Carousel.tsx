@@ -68,9 +68,9 @@ export default function Carousel({ children, className = '' }: CarouselProps) {
 
       {canScrollPrev && (
         <Button
-          variant="outline"
+          variant="glass"
           size="icon"
-          className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-2 z-10 bg-white/90 hover:bg-white shadow-lg"
+          className="absolute left-0 top-1/2 z-10 -translate-x-2 -translate-y-1/2 rounded-full bg-neutral-900/70 shadow-lg shadow-black/40 hover:bg-neutral-800"
           onClick={scrollPrev}
           aria-label="Previous"
         >
@@ -80,9 +80,9 @@ export default function Carousel({ children, className = '' }: CarouselProps) {
 
       {canScrollNext && (
         <Button
-          variant="outline"
+          variant="glass"
           size="icon"
-          className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-2 z-10 bg-white/90 hover:bg-white shadow-lg"
+          className="absolute right-0 top-1/2 z-10 translate-x-2 -translate-y-1/2 rounded-full bg-neutral-900/70 shadow-lg shadow-black/40 hover:bg-neutral-800"
           onClick={scrollNext}
           aria-label="Next"
         >

@@ -35,13 +35,22 @@ export default function Hero() {
   };
 
   return (
-    <section className="relative min-h-[78vh] md:min-h-[85vh] flex items-center justify-center overflow-hidden">
-      {/* Background video that fully covers the hero */}
-      {trailerId ? (
+    <section className="relative isolate flex h-[78vh] min-h-[600px] items-center justify-center overflow-hidden [container-type:size] md:h-[85vh]">
+      {/* Poster underlay: always present so the hero never looks empty while the video loads */}
+      {backgroundImage && (
+        <div
+          className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+          style={{ backgroundImage: `url(${backgroundImage})` }}
+        />
+      )}
+
+      {/* Background video, sized to cover the whole hero (which sits under the fixed navbar).
+          Oversized by 20% so YouTube's title bar and watermark are cropped off. */}
+      {trailerId && (
         <div className="pointer-events-none absolute inset-0 overflow-hidden">
           <iframe
-            className="heroVideo"
-            src={`https://www.youtube.com/embed/${trailerId}?autoplay=1&mute=1&controls=0&playsinline=1&loop=1&playlist=${trailerId}&modestbranding=1&rel=0&iv_load_policy=3`}
+            className="absolute left-1/2 top-1/2 max-w-none -translate-x-1/2 -translate-y-1/2 border-0 [height:max(120cqh,67.5cqw)] [width:max(120cqw,213.33cqh)]"
+            src={`https://www.youtube.com/embed/${trailerId}?autoplay=1&mute=1&controls=0&playsinline=1&loop=1&playlist=${trailerId}&modestbranding=1&rel=0&iv_load_policy=3&disablekb=1&fs=0`}
             title="Background trailer"
             allow="autoplay; encrypted-media; picture-in-picture"
             allowFullScreen={false}
@@ -49,17 +58,10 @@ export default function Hero() {
             tabIndex={-1}
           />
         </div>
-      ) : (
-        backgroundImage && (
-          <div
-            className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-            style={{ backgroundImage: `url(${backgroundImage})` }}
-          />
-        )
       )}
 
       {/* Dark overlay */}
-      <div className="absolute inset-0 hero-overlay" />
+      <div className="hero-overlay absolute inset-0" />
 
       {/* Content */}
       <div className="relative z-10 text-center text-white max-w-4xl mx-auto px-4">
@@ -84,10 +86,8 @@ export default function Hero() {
                 <div className="pr-2 md:pr-2.5">
                   <Button
                     type="submit"
-                    className="h-11 md:h-12 rounded-full px-5 md:px-6 font-semibold
-                               bg-linear-to-r from-sky-500 to-fuchsia-500
-                               hover:from-sky-400 hover:to-fuchsia-400
-                               shadow-lg shadow-fuchsia-500/20"
+                    variant="brand"
+                    className="h-11 md:h-12 rounded-full px-5 md:px-6 font-semibold"
                   >
                     Search
                   </Button>
@@ -96,15 +96,15 @@ export default function Hero() {
 
               <div className="mt-3 flex flex-wrap justify-center gap-x-2 gap-y-1 text-sm text-gray-200/80">
                 <span className="opacity-80">Try:</span>
-                <button type="button" onClick={() => setSearchQuery('Oppenheimer')} className="underline/30 hover:underline">
+                <button type="button" onClick={() => setSearchQuery('Oppenheimer')} className="underline-offset-4 hover:underline">
                   Oppenheimer
                 </button>
                 <span>•</span>
-                <button type="button" onClick={() => setSearchQuery('Dune: Part Two')} className="underline/30 hover:underline">
+                <button type="button" onClick={() => setSearchQuery('Dune: Part Two')} className="underline-offset-4 hover:underline">
                   Dune: Part Two
                 </button>
                 <span>•</span>
-                <button type="button" onClick={() => setSearchQuery('Zendaya')} className="underline/30 hover:underline">
+                <button type="button" onClick={() => setSearchQuery('Zendaya')} className="underline-offset-4 hover:underline">
                   Zendaya
                 </button>
               </div>
@@ -113,27 +113,6 @@ export default function Hero() {
         </motion.div>
       </div>
 
-      {/* Sizing rules for the iframe to fully cover the hero container */}
-      <style jsx>{`
-        .heroVideo {
-          position: absolute;
-          top: 50%;
-          left: 50%;
-          transform: translate(-50%, -50%);
-          /* Default: fit by width (for wide viewports) -> 16:9 = 56.25vw tall */
-          width: 100vw;
-          height: 56.25vw;
-          max-width: none;
-          border: 0;
-        }
-        /* If the viewport is taller (narrow), fit by height instead -> width = 177.78vh */
-        @media (max-aspect-ratio: 16/9) {
-          .heroVideo {
-            width: 177.78vh; /* 100vh * 16/9 */
-            height: 100vh;
-          }
-        }
-      `}</style>
     </section>
   );
 }

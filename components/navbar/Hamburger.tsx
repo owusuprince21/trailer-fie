@@ -5,7 +5,7 @@ const BAR = 'absolute block h-0.5 w-6 transform rounded-full bg-white transition
 export function Hamburger({ open, onToggle }: { open: boolean; onToggle: () => void }) {
   return (
     <button
-      className="relative inline-flex h-10 w-10 items-center justify-center md:hidden"
+      className="relative inline-flex h-10 w-10 items-center justify-center lg:hidden"
       aria-label="Toggle menu"
       aria-expanded={open}
       onClick={onToggle}

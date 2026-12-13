@@ -20,6 +20,13 @@ interface MovieCardProps {
   mediaType: 'movie' | 'tvs';
 }
 
+const RING_COLOR: Record<string, string> = {
+  green: 'text-emerald-400',
+  orange: 'text-amber-400',
+  red: 'text-rose-400',
+  gray: 'text-gray-400',
+};
+
 export default function MovieCard({ movie, mediaType }: MovieCardProps) {
   const [isHovered, setIsHovered] = useState(false);
   const [imageError, setImageError] = useState(false);
@@ -52,7 +59,7 @@ export default function MovieCard({ movie, mediaType }: MovieCardProps) {
 
   return (
     <motion.div
-      className="relative bg-white rounded-lg shadow-md overflow-hidden cursor-pointer group h-full flex flex-col"
+      className="relative flex h-full cursor-pointer flex-col overflow-hidden rounded-xl border border-white/10 bg-white/4 shadow-lg shadow-black/30 transition-colors group hover:border-white/25 hover:bg-white/8"
       onHoverStart={() => setIsHovered(true)}
       onHoverEnd={() => setIsHovered(false)}
       whileHover={{ y: -4 }}
@@ -76,8 +83,8 @@ export default function MovieCard({ movie, mediaType }: MovieCardProps) {
               onError={() => setImageError(true)}
             />
           ) : (
-            <div className="w-full h-full bg-gray-200 flex items-center justify-center">
-              <span className="text-gray-500 text-sm">No Image</span>
+            <div className="flex h-full w-full items-center justify-center bg-white/5">
+              <span className="text-sm text-gray-400">No Image</span>
             </div>
           )}
 
@@ -87,7 +94,7 @@ export default function MovieCard({ movie, mediaType }: MovieCardProps) {
               animate={{ opacity: 1 }}
               className="absolute inset-0 bg-black/60 flex items-center justify-center"
             >
-              <Button className="bg-white/20 hover:bg-white/30 text-white border-white/50">
+              <Button variant="glass">
                 <Play className="h-4 w-4 sm:mr-1.5" />
                 <span className="hidden sm:inline">Watch Trailer</span>
               </Button>
@@ -99,7 +106,7 @@ export default function MovieCard({ movie, mediaType }: MovieCardProps) {
             <div className="relative h-8 w-8">
               <svg className="h-8 w-8 transform -rotate-90" viewBox="0 0 36 36">
                 <path
-                  className="text-gray-300"
+                  className="text-white/20"
                   stroke="currentColor"
                   strokeWidth="3"
                   fill="transparent"
@@ -108,7 +115,7 @@ export default function MovieCard({ movie, mediaType }: MovieCardProps) {
                   d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
                 />
                 <path
-                  className={scoreColor}
+                  className={RING_COLOR[scoreColor] ?? RING_COLOR.gray}
                   stroke="currentColor"
                   strokeWidth="3"
                   fill="transparent"
@@ -129,7 +136,7 @@ export default function MovieCard({ movie, mediaType }: MovieCardProps) {
         {/* Fixed-height text block to keep every card the same height */}
         <div className="p-2.5">
           <h3
-            className="mb-0.5 text-xs font-semibold leading-snug text-gray-900 transition-colors line-clamp-2 group-hover:text-blue-600 sm:text-sm"
+            className="mb-0.5 text-xs font-semibold leading-snug text-white transition-colors line-clamp-2 group-hover:text-sky-300 sm:text-sm"
             style={{
               display: '-webkit-box',
               WebkitLineClamp: 2,
@@ -141,7 +148,7 @@ export default function MovieCard({ movie, mediaType }: MovieCardProps) {
           >
             {title}
           </h3>
-          <p className="text-[11px] text-gray-600 sm:text-xs">{year}</p>
+          <p className="text-[11px] text-gray-400 sm:text-xs">{year}</p>
         </div>
       </Link>
     </motion.div>

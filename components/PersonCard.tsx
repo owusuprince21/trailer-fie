@@ -45,7 +45,7 @@ export default function PersonCard({ person }: PersonCardProps) {
 
   return (
     <motion.div
-      className="relative bg-white rounded-lg shadow-lg overflow-hidden cursor-pointer group h-full flex flex-col"
+      className="relative flex h-full cursor-pointer flex-col overflow-hidden rounded-xl border border-white/10 bg-white/4 shadow-lg shadow-black/30 transition-colors group hover:border-white/25 hover:bg-white/8"
       onHoverStart={() => setHovered(true)}
       onHoverEnd={() => setHovered(false)}
       whileHover={{ y: -4 }}
@@ -83,7 +83,7 @@ export default function PersonCard({ person }: PersonCardProps) {
               animate={{ opacity: 1 }}
               className="absolute inset-0 bg-black/50 flex items-center justify-center"
             >
-              <Button className="bg-white/20 hover:bg-white/30 text-white border-white/50">
+              <Button variant="glass">
                 View Profile
               </Button>
             </motion.div>
@@ -93,7 +93,7 @@ export default function PersonCard({ person }: PersonCardProps) {
         {/* Text block (fixed heights so all cards align) */}
         <div className="p-3">
           <h3
-            className="font-semibold text-gray-900 mb-1 text-sm md:text-base leading-snug group-hover:text-blue-600 transition-colors line-clamp-2"
+            className="font-semibold text-white mb-1 text-sm md:text-base leading-snug group-hover:text-sky-300 transition-colors line-clamp-2"
             style={{
               display: '-webkit-box',
               WebkitLineClamp: 2,
@@ -107,7 +107,7 @@ export default function PersonCard({ person }: PersonCardProps) {
             {name}
           </h3>
 
-          <p className="text-xs md:text-sm text-gray-600 line-clamp-1">
+          <p className="text-xs md:text-sm text-gray-400 line-clamp-1">
             {dept || '\u00A0'}
           </p>
           <p className="mt-0.5 text-xs text-gray-500 line-clamp-1" title={knownForTitle}>

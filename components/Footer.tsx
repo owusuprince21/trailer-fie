@@ -27,7 +27,7 @@ export default function Footer() {
   const prefetch = useSmartPrefetch();
 
   return (
-    <footer className="bg-gray-900 text-white py-12">
+    <footer className="border-t border-white/10 bg-neutral-950 py-12 text-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
           {/* Brand */}
@@ -40,7 +40,7 @@ export default function Footer() {
               className="inline-block"
               aria-label="Go to homepage"
             >
-              <h3 className="text-2xl font-bold text-blue-400 mb-4">TRAILER FIE</h3>
+              <h3 className="mb-4 bg-linear-to-r from-sky-400 via-fuchsia-400 to-violet-400 bg-clip-text text-2xl font-extrabold tracking-wide text-transparent">TRAILER FIE</h3>
             </Link>
             <p className="text-gray-400">
               Your ultimate destination for movie trailers and entertainment discovery.

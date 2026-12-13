@@ -106,11 +106,11 @@
 }
 
 .dark {
-  --background: 0 0% 3.9%;
+  --background: 228 33% 3%;
   --foreground: 0 0% 98%;
-  --card: 0 0% 3.9%;
+  --card: 228 25% 6%;
   --card-foreground: 0 0% 98%;
-  --popover: 0 0% 3.9%;
+  --popover: 228 25% 6%;
   --popover-foreground: 0 0% 98%;
   --primary: 0 0% 98%;
   --primary-foreground: 0 0% 9%;
@@ -136,14 +136,28 @@
   }
 }
 
+/* Page background used for the hero fade so sections blend instead of cutting */
+:root {
+  --page-bg: #05060a;
+}
+
+/* Soft brand glow for page headers / CTAs (replaces flat bright gradients) */
+.brand-glow {
+  background:
+    radial-gradient(60% 120% at 20% 0%, rgba(56, 189, 248, 0.16), transparent 70%),
+    radial-gradient(60% 120% at 80% 0%, rgba(192, 38, 211, 0.18), transparent 70%),
+    var(--page-bg);
+  border-block: 1px solid rgb(255 255 255 / 0.08);
+}
+
 .hero-overlay {
-  background: linear-gradient(
-    to right,
-    rgba(3, 7, 18, 1) 0%,
-    rgba(3, 7, 18, 0.8) 40%,
-    rgba(3, 7, 18, 0.6) 60%,
-    rgba(3, 7, 18, 0.4) 100%
-  );
+  background:
+    /* scrim behind the fixed navbar so links stay legible over bright footage */
+    linear-gradient(to bottom, rgba(5, 6, 10, 0.7) 0, rgba(5, 6, 10, 0) 140px),
+    /* fade into the page background at the bottom */
+    linear-gradient(to bottom, rgba(5, 6, 10, 0) 60%, var(--page-bg) 100%),
+    /* keep the text side readable, let the video show on the right */
+    linear-gradient(to right, rgba(5, 6, 10, 0.72) 0%, rgba(5, 6, 10, 0.45) 50%, rgba(5, 6, 10, 0.25) 100%);
 }
 
 .movie-backdrop {
@@ -165,7 +179,17 @@
 }
 
 /* globals.css */
-html, body { height: 100%; background-color: #000; }
+html { scroll-behavior: smooth; }
+html, body { height: 100%; background-color: var(--page-bg); }
+
+::selection { background: rgba(217, 70, 239, 0.35); color: #fff; }
+
+:focus-visible { outline: 2px solid rgb(56 189 248 / 0.7); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, ::before, ::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
 
 @supports (-webkit-touch-callout: none) {
   input, select, textarea { font-size: 16px; }

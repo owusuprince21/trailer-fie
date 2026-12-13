@@ -18,6 +18,10 @@ const buttonVariants = cva(
           'bg-secondary text-secondary-foreground hover:bg-secondary/80',
         ghost: 'hover:bg-accent hover:text-accent-foreground',
         link: 'text-primary underline-offset-4 hover:underline',
+        brand:
+          'bg-linear-to-r from-sky-500 to-fuchsia-500 text-white shadow-lg shadow-fuchsia-500/20 hover:from-sky-400 hover:to-fuchsia-400',
+        glass:
+          'border border-white/15 bg-white/10 text-white backdrop-blur-md hover:bg-white/20',
       },
       size: {
         default: 'h-10 px-4 py-2',

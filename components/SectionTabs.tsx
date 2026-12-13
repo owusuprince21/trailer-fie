@@ -54,7 +54,7 @@ function SwitchPills({
   // Container sizing
   const baseContainer =
     'relative overflow-hidden rounded-full border bg-white/5 backdrop-blur-sm ' +
-    'border-emerald-400/40 shadow-[inset_0_1px_0_rgba(255,255,255,0.15)]';
+    'border-white/15 shadow-[inset_0_1px_0_rgba(255,255,255,0.12)]';
   const spacing = 'p-1';
   const responsive =
     compactOnTwo && cols === 2
@@ -108,7 +108,7 @@ function SwitchPills({
 
 function SkeletonCard() {
   return (
-    <div className="relative overflow-hidden rounded-lg bg-white/5">
+    <div className="relative overflow-hidden rounded-xl border border-white/10 bg-white/5">
       <div className="aspect-2/3 animate-pulse bg-white/10" />
       <div className="p-3">
         <div className="mb-2 h-4 w-4/5 animate-pulse rounded bg-white/10" />

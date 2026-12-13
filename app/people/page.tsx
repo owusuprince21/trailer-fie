@@ -40,10 +40,10 @@ export default function PeoplePage() {
       <Navbar />
 
       {/* Header */}
-      <section className="bg-linear-to-r from-blue-600 to-purple-600 py-16">
+      <section className="brand-glow pt-28 pb-14">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h1 className="text-4xl md:text-5xl font-bold text-white mb-4">Popular People</h1>
-          <p className="text-xl text-blue-100 mb-8">
+          <p className="text-xl text-gray-300 mb-8">
             Discover your favorite movie stars and celebrities
           </p>
 
@@ -65,8 +65,8 @@ export default function PeoplePage() {
                   <Button
                     type="button"
                     onClick={clearSearch}
-                    variant="outline"
-                    className="rounded-full mx-2 px-4 bg-white/10 text-white hover:bg-white/20 border-white/30"
+                    variant="glass"
+                    className="rounded-full mx-2 px-4"
                   >
                     Clear
                   </Button>
@@ -74,7 +74,8 @@ export default function PeoplePage() {
                 <Button
                   type="submit"
                   disabled={isSearching}
-                  className="rounded-full px-6 bg-blue-600 hover:bg-blue-700 text-white"
+                  variant="brand"
+                  className="rounded-full px-6"
                 >
                   {isSearching ? 'Searching...' : 'Search'}
                 </Button>
@@ -106,7 +107,7 @@ export default function PeoplePage() {
 
         {searchResults && searchResults.results?.length === 0 && !isSearching && (
           <div className="text-center py-12">
-            <p className="text-gray-600">
+            <p className="text-gray-400">
               No people found for &quot;{searchQuery}&quot;
             </p>
           </div>

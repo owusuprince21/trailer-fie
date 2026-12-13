@@ -56,12 +56,12 @@ export default function Newsletter() {
   const onSubmit = (data: NewsletterForm) => subscribe.mutate(data);
 
   return (
-    <section className="bg-linear-to-r from-blue-600 to-purple-600 py-16">
+    <section className="brand-glow py-16">
       <div className="max-w-4xl mx-auto text-center px-4">
         <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
           Stay Updated with Latest Trailers
         </h2>
-        <p className="text-xl text-blue-100 mb-8">
+        <p className="text-xl text-gray-300 mb-8">
           Subscribe to our newsletter and never miss a new trailer release
         </p>
 
@@ -85,7 +85,7 @@ export default function Newsletter() {
             <Button
               type="submit"
               disabled={isSubmitting || alreadySubscribed}
-              className="bg-white text-blue-600 hover:bg-gray-100"
+              variant="brand"
             >
               {alreadySubscribed
                 ? 'Already Subscribed'

@@ -68,14 +68,14 @@ export default function Navbar() {
       )}
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex h-16 items-center justify-between">
+        <div className="flex h-16 items-center justify-between gap-4">
           <Link
             href="/"
             prefetch
             onMouseEnter={() => prefetch('/')}
             onFocus={() => prefetch('/')}
             className={cn(
-              'text-xl sm:text-2xl font-extrabold tracking-wide',
+              'whitespace-nowrap text-xl sm:text-2xl font-extrabold tracking-wide',
               'bg-linear-to-r from-sky-400 via-fuchsia-400 to-violet-400 bg-clip-text text-transparent',
               'drop-shadow-[0_1px_8px_rgba(99,102,241,0.35)]'
             )}
@@ -84,7 +84,7 @@ export default function Navbar() {
             TRAILER FIE
           </Link>
 
-          <div className="hidden items-center gap-8 md:flex">
+          <div className="hidden items-center gap-5 whitespace-nowrap xl:gap-8 lg:flex">
             <HoverDropdown label="Movies" items={MOVIE_ITEMS} />
             <HoverDropdown label="TV Series" items={TV_ITEMS} />
             <HoverDropdown label={categoryLabel} items={genreItems} scrollable />
@@ -111,10 +111,10 @@ export default function Navbar() {
             ) : (
               authReady && (
                 <>
-                  <Button onClick={auth.signInDesktop} disabled={signingIn} className="hidden sm:inline-flex bg-sky-600 hover:bg-sky-700">
+                  <Button onClick={auth.signInDesktop} disabled={signingIn} variant="brand" className="hidden sm:inline-flex">
                     {signingIn ? 'Signing in…' : 'Sign Up'}
                   </Button>
-                  <Button onClick={auth.signInMobile} disabled={signingIn} className="sm:hidden bg-sky-600 hover:bg-sky-700" size="sm">
+                  <Button onClick={auth.signInMobile} disabled={signingIn} variant="brand" className="sm:hidden" size="sm">
                     {signingIn ? 'Signing in…' : 'Sign Up'}
                   </Button>
                 </>
