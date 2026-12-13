@@ -9,13 +9,11 @@ import { UserAvatar } from './UserMenu';
 import { useSmartPrefetch } from './use-smart-prefetch';
 import { MOVIE_ITEMS, PRIMARY_LINKS, PROFILE_LINKS, TV_ITEMS, type NavItem } from './nav-data';
 import type { NavAuth } from './use-nav-auth';
-import type { NavSearch } from './use-nav-search';
 
 export type MobileDropdownKey = 'movies' | 'tv' | 'genres' | null;
 
 type Props = {
   auth: NavAuth;
-  search: NavSearch;
   genreItems: NavItem[];
   genresLoading: boolean;
   openDropdown: MobileDropdownKey;
@@ -24,7 +22,7 @@ type Props = {
 };
 
 /** Mobile overlay panel, rendered in a portal above the hero. */
-export function MobileMenu({ auth, search, genreItems, genresLoading, openDropdown, setOpenDropdown, onClose }: Props) {
+export function MobileMenu({ auth, genreItems, genresLoading, openDropdown, setOpenDropdown, onClose }: Props) {
   const prefetch = useSmartPrefetch();
   const { user, authReady } = auth;
 
@@ -100,7 +98,7 @@ export function MobileMenu({ auth, search, genreItems, genresLoading, openDropdo
         )}
 
         <div className="mt-4 border-t border-white/10 pt-4">
-          <SearchForm search={search} variant="mobile" onSubmitted={onClose} />
+          <SearchForm variant="mobile" onSubmitted={onClose} />
         </div>
       </div>
     </div>,

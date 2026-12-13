@@ -160,6 +160,23 @@
     linear-gradient(to right, rgba(5, 6, 10, 0.72) 0%, rgba(5, 6, 10, 0.45) 50%, rgba(5, 6, 10, 0.25) 100%);
 }
 
+.detail-backdrop {
+  position: absolute;
+  inset: 0 0 auto 0;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+}
+.detail-backdrop::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to top, var(--page-bg) 0%, rgba(5, 6, 10, 0.55) 35%, rgba(5, 6, 10, 0.15) 100%),
+    linear-gradient(to right, rgba(5, 6, 10, 0.75) 0%, rgba(5, 6, 10, 0) 55%);
+}
+
 .movie-backdrop {
   background: linear-gradient(
     to bottom,
@@ -184,7 +201,10 @@ html, body { height: 100%; background-color: var(--page-bg); }
 
 ::selection { background: rgba(217, 70, 239, 0.35); color: #fff; }
 
-:focus-visible { outline: 2px solid rgb(56 189 248 / 0.7); outline-offset: 2px; }
+/* In the base layer so component utilities (e.g. outline-hidden on inputs) can override it */
+@layer base {
+  :focus-visible { outline: 2px solid rgb(56 189 248 / 0.7); outline-offset: 2px; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

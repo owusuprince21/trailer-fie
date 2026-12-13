@@ -1,17 +1,18 @@
 'use client';
 
-import { useState } from 'react';
-import { useRouter } from 'next/navigation';
+import { useRef } from 'react';
 import { Search } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { usePopular, useMovieVideos } from '@/lib/queries';
 import { getBackdropUrl } from '@/lib/tmdb';
+import { SuggestionList } from '@/components/search/SuggestionList';
+import { useSearchSuggest } from '@/components/search/use-search-suggest';
 
 export default function Hero() {
-  const [searchQuery, setSearchQuery] = useState('');
-  const router = useRouter();
+  const searchRef = useRef<HTMLDivElement>(null);
+  const search = useSearchSuggest(searchRef);
 
   const { data: popularMovies } = usePopular('movie');
   const backgroundMovie = popularMovies?.results?.[14];
@@ -28,14 +29,8 @@ export default function Hero() {
     ? getBackdropUrl(backgroundMovie.backdrop_path, 'w1280')
     : null;
 
-  const handleSearch = (e: React.FormEvent) => {
-    e.preventDefault();
-    const q = searchQuery.trim();
-    if (q) router.push(`/search?q=${encodeURIComponent(q)}`);
-  };
-
   return (
-    <section className="relative isolate flex h-[78vh] min-h-[600px] items-center justify-center overflow-hidden [container-type:size] md:h-[85vh]">
+    <section className="relative isolate z-20 flex h-[78vh] min-h-[600px] items-center justify-center [container-type:size] md:h-[85vh]">
       {/* Poster underlay: always present so the hero never looks empty while the video loads */}
       {backgroundImage && (
         <div
@@ -70,17 +65,24 @@ export default function Hero() {
           <p className="text-xl md:text-2xl mb-4 text-gray-200">Watch millions of movie trailers here</p>
           <p className="text-lg md:text-xl mb-8 text-gray-300">Discover your favorite movie star here</p>
 
-          <form onSubmit={handleSearch} className="mt-8 md:mt-10 mx-auto max-w-2xl">
-            <div className="relative">
-              <div className="group flex items-center gap-2 rounded-full border border-white/20 bg-white/10 backdrop-blur-xl shadow-[inset_0_1px_0_rgba(255,255,255,0.15)] focus-within:border-white/30 focus-within:ring-2 focus-within:ring-sky-400/40 transition">
+          <form onSubmit={search.submit} className="mt-8 md:mt-10 mx-auto max-w-2xl">
+            <div ref={searchRef} className="relative">
+              <div className="relative">
+              <div data-hero-search className="group flex items-center gap-2 rounded-full border border-white/20 bg-white/10 backdrop-blur-xl shadow-[inset_0_1px_0_rgba(255,255,255,0.15)] transition-colors focus-within:border-sky-300/60 focus-within:bg-white/15">
                 <span className="pl-4 md:pl-5 text-gray-200/80 pointer-events-none">
                   <Search className="h-5 w-5 md:h-5 md:w-5" />
                 </span>
                 <Input
                   type="text"
                   placeholder="Search for movies, TV Series, people..."
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
+                  value={search.query}
+                  onChange={(e) => search.setQuery(e.target.value)}
+                  onKeyDown={search.onKeyDown}
+                  onFocus={() => search.setOpen(true)}
+                  autoComplete="off"
+                  role="combobox"
+                  aria-expanded={search.open}
+                  aria-controls="hero-suggestions"
                   className="h-14 md:h-15 flex-1 bg-transparent border-0 outline-hidden focus:outline-hidden focus:ring-0 focus-visible:ring-0 focus-visible:ring-offset-0 text-base md:text-lg placeholder:text-gray-300 text-white px-0"
                 />
                 <div className="pr-2 md:pr-2.5">
@@ -94,17 +96,20 @@ export default function Hero() {
                 </div>
               </div>
 
+              <SuggestionList s={search} id="hero-suggestions" />
+              </div>
+
               <div className="mt-3 flex flex-wrap justify-center gap-x-2 gap-y-1 text-sm text-gray-200/80">
                 <span className="opacity-80">Try:</span>
-                <button type="button" onClick={() => setSearchQuery('Oppenheimer')} className="underline-offset-4 hover:underline">
+                <button type="button" onClick={() => search.setQuery('Oppenheimer')} className="underline-offset-4 hover:underline">
                   Oppenheimer
                 </button>
                 <span>•</span>
-                <button type="button" onClick={() => setSearchQuery('Dune: Part Two')} className="underline-offset-4 hover:underline">
+                <button type="button" onClick={() => search.setQuery('Dune: Part Two')} className="underline-offset-4 hover:underline">
                   Dune: Part Two
                 </button>
                 <span>•</span>
-                <button type="button" onClick={() => setSearchQuery('Zendaya')} className="underline-offset-4 hover:underline">
+                <button type="button" onClick={() => search.setQuery('Zendaya')} className="underline-offset-4 hover:underline">
                   Zendaya
                 </button>
               </div>

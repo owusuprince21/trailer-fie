@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import { useGenres } from '@/lib/queries';
@@ -12,12 +13,10 @@ import { SearchForm } from './navbar/SearchForm';
 import { UserMenu } from './navbar/UserMenu';
 import { MOVIE_ITEMS, PRIMARY_LINKS, TV_ITEMS, type NavItem } from './navbar/nav-data';
 import { useNavAuth } from './navbar/use-nav-auth';
-import { useNavSearch } from './navbar/use-nav-search';
 import { useSmartPrefetch } from './navbar/use-smart-prefetch';
 
 export default function Navbar() {
   const auth = useNavAuth();
-  const search = useNavSearch();
   const prefetch = useSmartPrefetch();
   const { user, authReady, signingIn } = auth;
 
@@ -25,6 +24,8 @@ export default function Navbar() {
   const [openMobileDropdown, setOpenMobileDropdown] = useState<MobileDropdownKey>(null);
   const [scrolled, setScrolled] = useState(false);
   const [mounted, setMounted] = useState(false);
+  const [heroSearchVisible, setHeroSearchVisible] = useState(false);
+  const pathname = usePathname();
 
   const { data: genreData, isLoading: genresLoading } = useGenres();
   const genreItems = useMemo<NavItem[]>(
@@ -47,6 +48,21 @@ export default function Navbar() {
       document.body.style.overflow = prev;
     };
   }, [mobileMenuOpen]);
+
+  // The home hero has its own big search box: hide the navbar search while that one is on screen
+  useEffect(() => {
+    const el = document.querySelector('[data-hero-search]');
+    if (!el) {
+      setHeroSearchVisible(false);
+      return;
+    }
+    // -80px top margin: the box counts as "gone" once it slides under the fixed navbar
+    const io = new IntersectionObserver(([entry]) => setHeroSearchVisible(entry.isIntersecting), {
+      rootMargin: '-80px 0px 0px 0px',
+    });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [pathname]);
 
   // Glass navbar after slight scroll
   useEffect(() => {
@@ -103,7 +119,7 @@ export default function Navbar() {
           </div>
 
           <div className="flex items-center gap-3">
-            <SearchForm search={search} variant="desktop" />
+            <SearchForm variant="desktop" hidden={heroSearchVisible} />
 
             {/* Gate on authReady to prevent a Sign Up flash */}
             {authReady && user ? (
@@ -135,7 +151,6 @@ export default function Navbar() {
       {mounted && mobileMenuOpen && (
         <MobileMenu
           auth={auth}
-          search={search}
           genreItems={genreItems}
           genresLoading={genresLoading}
           openDropdown={openMobileDropdown}

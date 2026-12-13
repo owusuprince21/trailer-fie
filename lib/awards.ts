@@ -43,9 +43,10 @@ export interface AwardDetails extends AwardSummary {
 }
 
 const TMDB_WEB_BASE = 'https://www.themoviedb.org';
+// TMDB's bot protection returns 403 to browser-like User-Agents sent from servers, but serves a plain,
+// honest client identifier. Keep this descriptive rather than pretending to be a browser.
 const REQUEST_HEADERS = {
-  'User-Agent':
-    'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125 Safari/537.36',
+  'User-Agent': 'TrailerFie/1.0 (movie discovery app)',
   'Accept-Language': 'en-US,en;q=0.9',
 };
 
@@ -232,24 +233,27 @@ function parseMeta(html: string, name: string) {
 }
 
 function parseAwardCategories(html: string, awardSlug: string): AwardCategory[] {
-  const matches = Array.from(
+  // TMDB lists categories as <h4 id="category-N">Name</h4> headings (one block per ceremony).
+  const headings = Array.from(html.matchAll(/<h4[^>]*\sid="category-(\d+)"[^>]*>([\s\S]*?)<\/h4>/g)).map((match) => ({
+    slug: `category-${match[1]}`,
+    name: stripTags(match[2]),
+  }));
+
+  // Older markup: dedicated /category/<slug> links.
+  const links = Array.from(
     html.matchAll(new RegExp(`href="/award/${awardSlug}/category/([^"]+)"(?:[^>]*)>([\\s\\S]*?)</a>`, 'g'))
-  );
+  ).map((match) => ({ slug: match[1], name: stripTags(match[2]) }));
 
   return uniqueBy(
-    matches
-      .map((match) => {
-        const slug = match[1];
-        const name = stripTags(match[2]);
-        if (!slug || !name || name.length > 80) return null;
-        return {
-          slug,
-          name,
-          tmdbUrl: `${TMDB_WEB_BASE}/award/${awardSlug}/category/${slug}`,
-        };
-      })
-      .filter(Boolean) as AwardCategory[],
-    (category) => category.slug
+    [...headings, ...links]
+      .filter((category) => category.slug && category.name && category.name.length <= 80)
+      .map((category) => ({
+        ...category,
+        tmdbUrl: category.slug.startsWith('category-')
+          ? `${TMDB_WEB_BASE}/award/${awardSlug}/categories#${category.slug}`
+          : `${TMDB_WEB_BASE}/award/${awardSlug}/category/${category.slug}`,
+      })),
+    (category) => category.name.toLowerCase()
   );
 }
 
@@ -262,8 +266,11 @@ function parseAwardCeremonies(html: string, awardSlug: string): AwardCeremony[] 
     matches
       .map((match) => {
         const id = match[1];
-        const name = stripTags(match[2]);
-        if (!id || !name || name.length > 100) return null;
+        const rawName = stripTags(match[2]);
+        // Drop badge text such as "Upcoming in 3 months" that TMDB renders inside the link
+        const name = rawName.match(/\d+(?:st|nd|rd|th)[^()]*\(\d{4}\)/)?.[0] ?? rawName;
+        // Skip call-to-action links that point at the same ceremony ("See more", "Add nomination", ...)
+        if (!id || !name || name.length > 100 || !/\(\d{4}\)/.test(name)) return null;
         return {
           id,
           name,

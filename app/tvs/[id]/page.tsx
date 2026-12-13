@@ -706,13 +706,15 @@ useEffect(() => {
       <Navbar />
 
       {/* Hero Section with Backdrop */}
-      <section
-        className="relative min-h-[70vh] bg-cover bg-center"
-        style={{ backgroundImage: `url(${getBackdropUrl(tv.backdrop_path)})` }}
-      >
-        <div className="absolute inset-0 movie-backdrop" />
+      <section className="relative min-h-[70vh]">
+        {/* Full, uncropped 16:9 backdrop that fades into the page background */}
+        <div
+          aria-hidden
+          className="detail-backdrop"
+          style={{ backgroundImage: `url(${getBackdropUrl(tv.backdrop_path, 'w1280')})` }}
+        />
 
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12 pt-[calc(56.25vw-1rem)] lg:pt-[4.75rem]">
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
             {/* Poster */}
             <div className="lg:col-span-1">
@@ -724,7 +726,7 @@ useEffect(() => {
                     fill
                     loading="eager"
                     sizes="(max-width: 1024px) 384px, 33vw"
-                    className="object-cover mt-[25px]"
+                    className="object-cover"
                     onError={handleImageError}
                   />
                 ) : (
@@ -736,7 +738,7 @@ useEffect(() => {
             </div>
 
             {/* TV Info */}
-            <div className="lg:col-span-2 text-white mt-[35px]">
+            <div className="lg:col-span-2 text-white lg:mt-2">
               <h1 className="text-4xl lg:text-5xl font-bold mb-2">
                 {tv.name}
                 {tv.first_air_date && (
