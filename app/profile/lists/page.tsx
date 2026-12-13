@@ -115,7 +115,7 @@ export default function ListsPage() {
                 className="group relative rounded-xl border border-white/10 bg-white/5 overflow-hidden"
               >
                 <Link href={href} className="block">
-                  <div className="relative aspect-[2/3]">
+                  <div className="relative aspect-2/3">
                     {it.poster_path ? (
                       <Image
                         src={getImageUrl(it.poster_path, 'w342')}

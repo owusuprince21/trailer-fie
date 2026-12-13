@@ -31,8 +31,8 @@ function SkelLine({ className = '' }: { className?: string }) {
 }
 function SkeletonCard() {
   return (
-    <div className="rounded-lg overflow-hidden bg-white/5 shadow">
-      <div className="relative aspect-[2/3]">
+    <div className="rounded-lg overflow-hidden bg-white/5 shadow-sm">
+      <div className="relative aspect-2/3">
         <Skel className="absolute inset-0" />
       </div>
       <div className="p-3">

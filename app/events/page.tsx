@@ -205,7 +205,7 @@ export default function EventsPage() {
 
           <form
             onSubmit={handleSubmit}
-            className="mt-8 grid gap-3 rounded-lg border border-white/10 bg-white/[0.06] p-3 backdrop-blur md:grid-cols-[1fr_1fr_220px_auto]"
+            className="mt-8 grid gap-3 rounded-lg border border-white/10 bg-white/6 p-3 backdrop-blur-sm md:grid-cols-[1fr_1fr_220px_auto]"
           >
             <div className="relative">
               <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" />
@@ -228,7 +228,7 @@ export default function EventsPage() {
             <select
               value={countryCode}
               onChange={(event) => setCountryCode(event.target.value)}
-              className="h-11 rounded-md border border-white/10 bg-neutral-950/70 px-3 text-base text-white outline-none focus:ring-2 focus:ring-pink-300/40"
+              className="h-11 rounded-md border border-white/10 bg-neutral-950/70 px-3 text-base text-white outline-hidden focus:ring-2 focus:ring-pink-300/40"
               aria-label="Country"
             >
               {COUNTRY_OPTIONS.map((country) => (
@@ -252,7 +252,7 @@ export default function EventsPage() {
               {filters.city ? `Showing events around ${filters.city}.` : 'Search a city to narrow the results.'}
             </p>
           </div>
-          {/* <Badge variant="outline" className="w-fit border-white/10 bg-white/[0.04] text-gray-200">
+          {/* <Badge variant="outline" className="w-fit border-white/10 bg-white/4 text-gray-200">
             Source: Ticketmaster Film events
           </Badge> */}
         </div>
@@ -280,7 +280,7 @@ export default function EventsPage() {
         {eventsQuery.isLoading ? (
           <EventsSkeleton />
         ) : events.length === 0 ? (
-          <div className="rounded-lg border border-white/10 bg-white/[0.04] p-10 text-center">
+          <div className="rounded-lg border border-white/10 bg-white/4 p-10 text-center">
             <Ticket className="mx-auto h-12 w-12 text-pink-200" />
             <h3 className="mt-4 text-xl font-semibold">No events found</h3>
             <p className="mt-2 text-gray-400">
@@ -326,7 +326,7 @@ function EventCard({
   onWarmup?: () => void;
 }) {
   return (
-    <article className="flex h-full flex-col overflow-hidden rounded-lg border border-white/10 bg-white/[0.04] transition hover:-translate-y-1 hover:border-pink-300/50 hover:bg-white/[0.07]">
+    <article className="flex h-full flex-col overflow-hidden rounded-lg border border-white/10 bg-white/4 transition hover:-translate-y-1 hover:border-pink-300/50 hover:bg-white/[0.07]">
       <Link
         href={`/events/${event.id}`}
         prefetch
@@ -335,7 +335,7 @@ function EventCard({
         onFocus={onWarmup}
         onTouchStart={onWarmup}
       >
-        <div className="relative aspect-[16/9] bg-neutral-900">
+        <div className="relative aspect-video bg-neutral-900">
           {event.imageUrl ? (
             <Image
               src={event.imageUrl}
@@ -347,7 +347,7 @@ function EventCard({
               className="object-cover"
             />
           ) : (
-            <div className="flex h-full items-center justify-center bg-gradient-to-br from-neutral-900 to-pink-950/60">
+            <div className="flex h-full items-center justify-center bg-linear-to-br from-neutral-900 to-pink-950/60">
               <Film className="h-14 w-14 text-pink-200" />
             </div>
           )}
@@ -410,7 +410,7 @@ function EventCard({
               </a>
             )}
           </div>
-          <Button asChild variant="outline" className="w-full border-white/10 bg-white/[0.03] text-white hover:bg-white/10 hover:text-white">
+          <Button asChild variant="outline" className="w-full border-white/10 bg-white/3 text-white hover:bg-white/10 hover:text-white">
             <Link
               href={`/events/${event.id}`}
               prefetch
@@ -431,8 +431,8 @@ function EventsSkeleton() {
   return (
     <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
       {Array.from({ length: 6 }).map((_, index) => (
-        <div key={index} className="overflow-hidden rounded-lg border border-white/10 bg-white/[0.04]">
-          <Skeleton className="aspect-[16/9] w-full bg-white/10" />
+        <div key={index} className="overflow-hidden rounded-lg border border-white/10 bg-white/4">
+          <Skeleton className="aspect-video w-full bg-white/10" />
           <div className="space-y-4 p-5">
             <Skeleton className="h-5 w-24 bg-white/10" />
             <Skeleton className="h-7 w-4/5 bg-white/10" />

@@ -65,7 +65,7 @@ export default function AwardDetailsPage() {
             className="object-cover opacity-30"
           />
         )}
-        <div className="absolute inset-0 bg-gradient-to-r from-neutral-950 via-neutral-950/85 to-neutral-950/45" />
+        <div className="absolute inset-0 bg-linear-to-r from-neutral-950 via-neutral-950/85 to-neutral-950/45" />
         <div className="relative mx-auto flex max-w-7xl flex-col gap-8 px-4 py-12 sm:px-6 md:flex-row md:items-center lg:px-8">
           <div className="flex h-40 w-40 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-white/10 bg-white p-5 shadow-2xl">
             {award.logoUrl || award.imageUrl ? (
@@ -130,7 +130,7 @@ export default function AwardDetailsPage() {
               {award.ceremonies.slice(0, 12).map((ceremony) => (
                 <div
                   key={ceremony.id}
-                  className="rounded-lg border border-white/10 bg-white/[0.04] p-4"
+                  className="rounded-lg border border-white/10 bg-white/4 p-4"
                 >
                   <div className="flex items-start justify-between gap-3">
                     <div>
@@ -165,7 +165,7 @@ export default function AwardDetailsPage() {
               {award.categories.slice(0, 30).map((category) => (
                 <div
                   key={category.slug}
-                  className="flex items-center justify-between gap-3 rounded-lg border border-white/10 bg-white/[0.04] px-4 py-3"
+                  className="flex items-center justify-between gap-3 rounded-lg border border-white/10 bg-white/4 px-4 py-3"
                 >
                   <span className="font-medium text-gray-100">{category.name}</span>
                   <span className="rounded-full bg-white/10 px-2.5 py-1 text-xs text-gray-300">Category</span>
@@ -200,9 +200,9 @@ function AwardHighlightSection({ title, items }: { title: string; items: AwardHi
           <Link
             key={`${item.mediaType}-${item.id}-${item.name}`}
             href={item.href}
-            className="group w-36 shrink-0 overflow-hidden rounded-lg border border-white/10 bg-white/[0.04] transition hover:-translate-y-1 hover:border-cyan-300/60 hover:bg-white/[0.07] sm:w-40"
+            className="group w-36 shrink-0 overflow-hidden rounded-lg border border-white/10 bg-white/4 transition hover:-translate-y-1 hover:border-cyan-300/60 hover:bg-white/[0.07] sm:w-40"
           >
-            <div className="relative aspect-[2/3] bg-neutral-900">
+            <div className="relative aspect-2/3 bg-neutral-900">
               {item.imageUrl ? (
                 <Image
                   src={item.imageUrl}
@@ -220,7 +220,7 @@ function AwardHighlightSection({ title, items }: { title: string; items: AwardHi
                   className="object-cover"
                 />
               ) : (
-                <div className="flex h-full items-center justify-center bg-gradient-to-br from-slate-800 to-neutral-950">
+                <div className="flex h-full items-center justify-center bg-linear-to-br from-slate-800 to-neutral-950">
                   <Award className="h-12 w-12 text-cyan-300" />
                 </div>
               )}
@@ -243,7 +243,7 @@ function AwardHighlightSection({ title, items }: { title: string; items: AwardHi
 
 function EmptyPanel({ label }: { label: string }) {
   return (
-    <div className="rounded-lg border border-white/10 bg-white/[0.04] p-6 text-gray-400">
+    <div className="rounded-lg border border-white/10 bg-white/4 p-6 text-gray-400">
       {label}
     </div>
   );

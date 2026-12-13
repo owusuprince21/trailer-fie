@@ -79,13 +79,13 @@ export default function Hero() {
                   placeholder="Search for movies, TV Series, people..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="h-14 md:h-[3.75rem] flex-1 bg-transparent border-0 outline-none focus:outline-none focus:ring-0 focus-visible:ring-0 focus-visible:ring-offset-0 text-base md:text-lg placeholder:text-gray-300 text-white px-0"
+                  className="h-14 md:h-15 flex-1 bg-transparent border-0 outline-hidden focus:outline-hidden focus:ring-0 focus-visible:ring-0 focus-visible:ring-offset-0 text-base md:text-lg placeholder:text-gray-300 text-white px-0"
                 />
                 <div className="pr-2 md:pr-2.5">
                   <Button
                     type="submit"
                     className="h-11 md:h-12 rounded-full px-5 md:px-6 font-semibold
-                               bg-gradient-to-r from-sky-500 to-fuchsia-500
+                               bg-linear-to-r from-sky-500 to-fuchsia-500
                                hover:from-sky-400 hover:to-fuchsia-400
                                shadow-lg shadow-fuchsia-500/20"
                   >

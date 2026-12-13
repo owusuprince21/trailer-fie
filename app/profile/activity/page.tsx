@@ -117,7 +117,7 @@ export default function ActivityPage() {
   if (!user) {
     return (
       <div className="min-h-[60vh] flex items-center justify-center px-4 text-center">
-        <div className="max-w-md w-full rounded-2xl border border-white/10 bg-white/5 backdrop-blur p-6">
+        <div className="max-w-md w-full rounded-2xl border border-white/10 bg-white/5 backdrop-blur-sm p-6">
           <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-white/10">
             <Clock className="h-7 w-7 text-white/90" />
           </div>
@@ -173,7 +173,7 @@ export default function ActivityPage() {
                 <li key={`${w.media_type}-${w.id}-${w.watchedAt}`}>
                   <Link
                     href={href}
-                    className="group flex items-center gap-3 rounded-xl border border-white/10 bg-white/5 p-2 hover:bg-white/[0.08]"
+                    className="group flex items-center gap-3 rounded-xl border border-white/10 bg-white/5 p-2 hover:bg-white/8"
                   >
                     <Thumb poster_path={w.poster_path} title={title} />
                     <div className="min-w-0">
@@ -272,7 +272,7 @@ function CardGrid({
           href={it.href}
           className="group overflow-hidden rounded-xl border border-white/10 bg-white/5 hover:bg-white/[0.07]"
         >
-          <div className="relative aspect-[2/3]">
+          <div className="relative aspect-2/3">
             {it.poster_path ? (
               <Image
                 src={`https://image.tmdb.org/t/p/w342${it.poster_path}`}

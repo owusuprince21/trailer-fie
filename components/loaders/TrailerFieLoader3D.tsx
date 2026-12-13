@@ -16,7 +16,7 @@ export default function TrailerFieLoader({
       <div
         aria-busy
         aria-live="polite"
-        className="fixed inset-0 z-[9999] grid place-items-center bg-[#050507]"
+        className="fixed inset-0 z-9999 grid place-items-center bg-[#050507]"
       >
         <motion.div
           initial={{ opacity: 0 }}
@@ -42,7 +42,7 @@ export default function TrailerFieLoader({
     <div
       aria-busy
       aria-live="polite"
-      className="fixed inset-0 z-[9999]"
+      className="fixed inset-0 z-9999"
     >
       <Loader3D />
     </div>

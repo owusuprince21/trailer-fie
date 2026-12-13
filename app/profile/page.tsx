@@ -172,7 +172,7 @@ export default function ProfilePage() {
   if (!user) {
     return (
       <div className="min-h-[70vh] flex items-center justify-center px-4">
-        <div className="max-w-lg w-full rounded-2xl border border-white/10 bg-white/5 backdrop-blur p-6 text-center">
+        <div className="max-w-lg w-full rounded-2xl border border-white/10 bg-white/5 backdrop-blur-sm p-6 text-center">
           <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-white/10">
             <UserIcon className="h-7 w-7 text-white/90" />
           </div>
@@ -462,7 +462,7 @@ function StatCard({
   return (
     <Link
       href={href}
-      className="group rounded-xl border border-white/10 bg-white/5 p-4 transition hover:bg-white/[0.08] focus:outline-none focus:ring-2 focus:ring-sky-400/30"
+      className="group rounded-xl border border-white/10 bg-white/5 p-4 transition hover:bg-white/8 focus:outline-hidden focus:ring-2 focus:ring-sky-400/30"
     >
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2 text-white/90">
@@ -519,7 +519,7 @@ function EmptyState({
       <div className="mb-2 text-white/90">{label}</div>
       {hint && <div className="mb-4 text-sm text-white/60">{hint}</div>}
       {cta && (
-        <Button asChild className="bg-gradient-to-r from-sky-500 to-fuchsia-500 hover:from-sky-400 hover:to-fuchsia-400">
+        <Button asChild className="bg-linear-to-r from-sky-500 to-fuchsia-500 hover:from-sky-400 hover:to-fuchsia-400">
           <Link href={cta.href}>{cta.label}</Link>
         </Button>
       )}
@@ -533,7 +533,7 @@ function MovieCard({ item }: { item: PreviewItem }) {
   return (
     <Link href={href} className="block">
       <div className="overflow-hidden rounded-xl border border-white/10 bg-white/5">
-        <div className="relative aspect-[2/3]">
+        <div className="relative aspect-2/3">
           {item.poster_path ? (
             <Image
               src={getImageUrl(item.poster_path, 'w342')}
@@ -661,7 +661,7 @@ function SmallMovieCard({
   return (
     <Link href={href} className="block" onClick={onClick}>
       <div className="overflow-hidden rounded-lg border border-white/10 bg-white/5">
-        <div className="relative aspect-[2/3]">
+        <div className="relative aspect-2/3">
           {item.poster_path ? (
             <Image
               src={getImageUrl(item.poster_path, 'w342')}
@@ -779,7 +779,7 @@ function wheelControlsSmooth(slider: any) {
       {/* Make sure your <DialogContent> has className="... overflow-hidden" */}
       <div ref={ref} className="keen-slider px-2 overflow-hidden">
         {slides.map((it, i) => (
-          <div key={`${it.media_type}-${it.id}-${i}`} className="keen-slider__slide !w-36 sm:!w-40">
+          <div key={`${it.media_type}-${it.id}-${i}`} className="keen-slider__slide w-36! sm:w-40!">
             <SmallMovieCard item={it} blockClick={dragging} />
           </div>
         ))}

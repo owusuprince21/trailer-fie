@@ -142,7 +142,7 @@ export default function EventDetailPage() {
             className="object-cover opacity-25"
           />
         )}
-        <div className="absolute inset-0 bg-gradient-to-r from-neutral-950 via-neutral-950/90 to-neutral-950/50" />
+        <div className="absolute inset-0 bg-linear-to-r from-neutral-950 via-neutral-950/90 to-neutral-950/50" />
         <div className="relative mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
           <Link
             href="/events"
@@ -169,12 +169,12 @@ export default function EventDetailPage() {
               )}
             </div>
 
-            <div className="overflow-hidden rounded-lg border border-white/10 bg-white/[0.04] shadow-2xl">
-              <div className="relative aspect-[16/9] bg-neutral-900">
+            <div className="overflow-hidden rounded-lg border border-white/10 bg-white/4 shadow-2xl">
+              <div className="relative aspect-video bg-neutral-900">
                 {event.imageUrl ? (
                   <Image src={event.imageUrl} alt={event.title} fill sizes="420px" className="object-cover" priority />
                 ) : (
-                  <div className="flex h-full items-center justify-center bg-gradient-to-br from-neutral-900 to-pink-950/60">
+                  <div className="flex h-full items-center justify-center bg-linear-to-br from-neutral-900 to-pink-950/60">
                     <Film className="h-16 w-16 text-pink-200" />
                   </div>
                 )}
@@ -186,7 +186,7 @@ export default function EventDetailPage() {
 
       <main className="mx-auto grid max-w-7xl gap-8 px-4 py-10 sm:px-6 lg:grid-cols-[1fr_360px] lg:px-8">
         <div className="space-y-8">
-          <section className="rounded-lg border border-white/10 bg-white/[0.04] p-6">
+          <section className="rounded-lg border border-white/10 bg-white/4 p-6">
             <h2 className="text-2xl font-bold">About This Event</h2>
             <div className="mt-4 space-y-4 text-gray-300">
               {event.info ? <p className="leading-7">{event.info}</p> : null}
@@ -205,7 +205,7 @@ export default function EventDetailPage() {
           </section>
 
           {event.attraction && (
-            <section className="rounded-lg border border-white/10 bg-white/[0.04] p-6">
+            <section className="rounded-lg border border-white/10 bg-white/4 p-6">
               <h2 className="text-2xl font-bold">Featured Attraction</h2>
               <div className="mt-5 flex gap-4">
                 <div className="relative h-24 w-24 shrink-0 overflow-hidden rounded-lg bg-neutral-900">
@@ -228,16 +228,16 @@ export default function EventDetailPage() {
           )}
 
           {event.seatmapUrl && (
-            <section className="rounded-lg border border-white/10 bg-white/[0.04] p-6">
+            <section className="rounded-lg border border-white/10 bg-white/4 p-6">
               <h2 className="text-2xl font-bold">Venue Seat Map</h2>
-              <div className="relative mt-5 aspect-[16/9] overflow-hidden rounded-lg bg-white">
+              <div className="relative mt-5 aspect-video overflow-hidden rounded-lg bg-white">
                 <Image src={event.seatmapUrl} alt={`${event.title} seat map`} fill sizes="(max-width: 1024px) 100vw, 760px" className="object-contain p-2" />
               </div>
             </section>
           )}
 
           {(event.venue?.parkingDetail || event.venue?.accessibleSeatingDetail || event.venue?.generalRule || event.venue?.childRule) && (
-            <section className="rounded-lg border border-white/10 bg-white/[0.04] p-6">
+            <section className="rounded-lg border border-white/10 bg-white/4 p-6">
               <h2 className="text-2xl font-bold">Venue Information</h2>
               <div className="mt-5 space-y-5 text-sm leading-6 text-gray-300">
                 {event.venue.parkingDetail && <InfoBlock title="Parking" text={event.venue.parkingDetail} />}
@@ -250,7 +250,7 @@ export default function EventDetailPage() {
         </div>
 
         <aside className="space-y-5 lg:sticky lg:top-24 lg:self-start">
-          <section className="rounded-lg border border-white/10 bg-white/[0.04] p-5">
+          <section className="rounded-lg border border-white/10 bg-white/4 p-5">
             <h2 className="text-xl font-bold">Event Details</h2>
             <div className="mt-5 space-y-4 text-sm text-gray-300">
               <DetailRow icon={<Calendar className="h-4 w-4" />} label="Date" value={formatEventDate(event)} />
@@ -273,7 +273,7 @@ export default function EventDetailPage() {
           </section>
 
           {(saleStart || saleEnd) && (
-            <section className="rounded-lg border border-white/10 bg-white/[0.04] p-5">
+            <section className="rounded-lg border border-white/10 bg-white/4 p-5">
               <h2 className="text-xl font-bold">Ticket Sales</h2>
               <div className="mt-4 space-y-3 text-sm text-gray-300">
                 {saleStart && <DetailRow label="Sales Start" value={saleStart} />}

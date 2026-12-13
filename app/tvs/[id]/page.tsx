@@ -63,7 +63,7 @@ function CompactCastCard({ person }: { person: any }) {
       href={`/person/${person.id}`}
       className="group overflow-hidden rounded-lg border border-white/10 bg-white/5 shadow-md transition hover:-translate-y-1 hover:bg-white/10 hover:shadow-xl"
     >
-      <div className="relative aspect-[2/3] bg-gray-200">
+      <div className="relative aspect-2/3 bg-gray-200">
         <Image
           src={!imageError && person.profile_path ? getImageUrl(person.profile_path, 'w342') : '/person-placeholder.svg'}
           alt={name}
@@ -114,7 +114,7 @@ function CastCarousel({ cast, crew = [] }: { cast: any[]; crew?: any[] }) {
         {featured.map((person: any, index) => (
           <div
             key={person.credit_id ?? `${person.credit_kind}-${person.id}-${index}`}
-            className="w-[calc((100%_-_0.75rem)/2)] shrink-0 min-[520px]:w-[calc((100%_-_1.5rem)/3)] lg:w-[calc((100%_-_6rem)/7)]"
+            className="w-[calc((100%-0.75rem)/2)] shrink-0 min-[520px]:w-[calc((100%-1.5rem)/3)] lg:w-[calc((100%-6rem)/7)]"
           >
             <CompactCastCard person={person} />
           </div>
@@ -276,7 +276,7 @@ function TVMediaPanel({
           {posters.slice(0, 24).map((item: any) => (
             <div
               key={item.file_path}
-              className="relative aspect-[2/3] w-[42vw] shrink-0 overflow-hidden rounded-lg bg-white/10 sm:w-[190px]"
+              className="relative aspect-2/3 w-[42vw] shrink-0 overflow-hidden rounded-lg bg-white/10 sm:w-[190px]"
             >
               <Image
                 src={getImageUrl(item.file_path, 'w342')}
@@ -309,7 +309,7 @@ function TVMediaPanel({
                       <Play className="h-5 w-5 fill-current" />
                     </span>
                   </div>
-                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent p-3">
+                  <div className="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/80 to-transparent p-3">
                     <p className="line-clamp-1 text-sm font-semibold text-white">{video.name}</p>
                   </div>
                 </button>
@@ -347,7 +347,7 @@ function SeasonsPanel({ seasons = [] }: { seasons?: any[] }) {
             className="w-[72vw] shrink-0 overflow-hidden rounded-lg border border-white/10 bg-white/5 sm:w-[360px]"
           >
             <div className="flex gap-4 p-4">
-              <div className="relative aspect-[2/3] w-24 shrink-0 overflow-hidden rounded-md bg-white/10">
+              <div className="relative aspect-2/3 w-24 shrink-0 overflow-hidden rounded-md bg-white/10">
                 {season.poster_path ? (
                   <Image
                     src={getImageUrl(season.poster_path, 'w185')}
@@ -427,7 +427,7 @@ function WatchProvidersPanel({ providers }: { providers?: any }) {
                       />
                     ) : null}
                   </div>
-                  <span className="max-w-[11rem] truncate text-sm text-white/80">
+                  <span className="max-w-44 truncate text-sm text-white/80">
                     {provider.provider_name}
                   </span>
                 </div>
@@ -606,12 +606,12 @@ useEffect(() => {
     return (
       <div className="min-h-screen">
         <Navbar />
-        <section className="relative min-h-[70vh] bg-gradient-to-b from-slate-900 via-slate-900/80 to-slate-900">
+        <section className="relative min-h-[70vh] bg-linear-to-b from-slate-900 via-slate-900/80 to-slate-900">
           <div className="absolute inset-0 movie-backdrop" />
           <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 text-white">
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
               <div className="lg:col-span-1">
-                <div className="relative aspect-[2/3] max-w-sm mx-auto lg:mx-0 overflow-hidden rounded-lg shadow-2xl">
+                <div className="relative aspect-2/3 max-w-sm mx-auto lg:mx-0 overflow-hidden rounded-lg shadow-2xl">
                   <Skel className="absolute inset-0" />
                 </div>
               </div>
@@ -645,7 +645,7 @@ useEffect(() => {
           <div className="flex gap-4 overflow-hidden">
             {Array.from({ length: 8 }).map((_, i) => (
               <div key={i} className="w-[220px] sm:w-[240px] lg:w-[260px] shrink-0">
-                <div className="relative aspect-[2/3] rounded-lg overflow-hidden mb-3">
+                <div className="relative aspect-2/3 rounded-lg overflow-hidden mb-3">
                   <Skel className="absolute inset-0" />
                 </div>
                 <SkelLine className="w-3/4 mb-2" />
@@ -659,7 +659,7 @@ useEffect(() => {
           <div className="flex gap-4 overflow-hidden">
             {Array.from({ length: 8 }).map((_, i) => (
               <div key={i} className="w-[220px] sm:w-[240px] lg:w-[260px] shrink-0">
-                <div className="relative aspect-[2/3] rounded-lg overflow-hidden mb-3">
+                <div className="relative aspect-2/3 rounded-lg overflow-hidden mb-3">
                   <Skel className="absolute inset-0" />
                 </div>
                 <SkelLine className="w-3/4 mb-2" />
@@ -716,7 +716,7 @@ useEffect(() => {
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
             {/* Poster */}
             <div className="lg:col-span-1">
-              <div className="relative aspect-[2/3] max-w-sm mx-auto lg:mx-0 overflow-hidden rounded-lg shadow-2xl">
+              <div className="relative aspect-2/3 max-w-sm mx-auto lg:mx-0 overflow-hidden rounded-lg shadow-2xl">
                 {!imageError && tv.poster_path ? (
                   <Image
                     src={getImageUrl(tv.poster_path, 'w500')}
@@ -910,9 +910,9 @@ useEffect(() => {
             {Array.from({ length: 7 }).map((_, i) => (
               <div
                 key={i}
-                className="w-[calc((100%_-_0.75rem)/2)] shrink-0 overflow-hidden rounded-lg bg-white/5 min-[520px]:w-[calc((100%_-_1.5rem)/3)] lg:w-[calc((100%_-_6rem)/7)]"
+                className="w-[calc((100%-0.75rem)/2)] shrink-0 overflow-hidden rounded-lg bg-white/5 min-[520px]:w-[calc((100%-1.5rem)/3)] lg:w-[calc((100%-6rem)/7)]"
               >
-                <div className="relative aspect-[2/3]">
+                <div className="relative aspect-2/3">
                   <Skel className="absolute inset-0" />
                 </div>
                 <div className="p-2.5">

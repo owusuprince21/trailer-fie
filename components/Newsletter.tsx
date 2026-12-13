@@ -56,7 +56,7 @@ export default function Newsletter() {
   const onSubmit = (data: NewsletterForm) => subscribe.mutate(data);
 
   return (
-    <section className="bg-gradient-to-r from-blue-600 to-purple-600 py-16">
+    <section className="bg-linear-to-r from-blue-600 to-purple-600 py-16">
       <div className="max-w-4xl mx-auto text-center px-4">
         <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
           Stay Updated with Latest Trailers

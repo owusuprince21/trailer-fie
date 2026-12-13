@@ -87,9 +87,9 @@ export default function CastCrewDirectory({
         className="relative bg-cover bg-center"
         style={{ backgroundImage: `url(${getBackdropUrl(backdropPath || null)})` }}
       >
-        <div className="absolute inset-0 bg-gradient-to-r from-black via-black/85 to-black/55" />
+        <div className="absolute inset-0 bg-linear-to-r from-black via-black/85 to-black/55" />
         <div className="relative mx-auto flex max-w-7xl gap-5 px-4 py-10 sm:px-6 lg:px-8">
-          <div className="relative hidden aspect-[2/3] w-24 shrink-0 overflow-hidden rounded-lg bg-white/10 shadow-xl sm:block">
+          <div className="relative hidden aspect-2/3 w-24 shrink-0 overflow-hidden rounded-lg bg-white/10 shadow-xl sm:block">
             {posterPath ? (
               <Image
                 src={getImageUrl(posterPath, 'w342')}

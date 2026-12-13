@@ -66,7 +66,7 @@ export default function MovieCard({ movie, mediaType }: MovieCardProps) {
         onFocus={doPrefetch}
         onTouchStart={doPrefetch}
       >
-        <div className="relative aspect-[2/3] overflow-hidden">
+        <div className="relative aspect-2/3 overflow-hidden">
           {!imageError && movie?.poster_path ? (
             <Image
               src={getImageUrl(movie.poster_path)}

@@ -262,7 +262,7 @@ const handleMobileSignIn = async () => {
   return (
     <nav
       className={cn(
-        'fixed inset-x-0 top-0 isolate z-[2147483647] transition-colors duration-300',
+        'fixed inset-x-0 top-0 isolate z-2147483647 transition-colors duration-300',
         (scrolled || mobileMenuOpen)
           ? 'bg-neutral-900/55 backdrop-blur-xl border-b border-white/10 shadow-[0_8px_30px_rgba(0,0,0,0.25)]'
           : 'bg-transparent'
@@ -278,7 +278,7 @@ const handleMobileSignIn = async () => {
             onFocus={() => prefetch('/')}
             className={cn(
               'text-xl sm:text-2xl font-extrabold tracking-wide',
-              'bg-gradient-to-r from-sky-400 via-fuchsia-400 to-violet-400 bg-clip-text text-transparent',
+              'bg-linear-to-r from-sky-400 via-fuchsia-400 to-violet-400 bg-clip-text text-transparent',
               'drop-shadow-[0_1px_8px_rgba(99,102,241,0.35)]'
             )}
             aria-label="Go to homepage"
@@ -441,7 +441,7 @@ const handleMobileSignIn = async () => {
         createPortal(
           <div
             className={cn(
-              'fixed inset-x-0 top-16 bottom-0 z-[2147483646] overflow-y-auto text-white pointer-events-auto',
+              'fixed inset-x-0 top-16 bottom-0 z-2147483646 overflow-y-auto text-white pointer-events-auto',
               'bg-neutral-950/90 backdrop-blur-md'
             )}
           >
@@ -698,7 +698,7 @@ function HoverDropdown({
     >
       <button
         data-trigger
-        className="flex items-center gap-1 text-sm font-medium text-gray-100 transition-colors hover:text-sky-300 focus:outline-none focus:text-sky-300"
+        className="flex items-center gap-1 text-sm font-medium text-gray-100 transition-colors hover:text-sky-300 focus:outline-hidden focus:text-sky-300"
         aria-haspopup="menu"
         aria-expanded={open}
         onKeyDown={handleTriggerKeyDown}
@@ -736,7 +736,7 @@ function HoverDropdown({
                 onFocus={() => prefetch(it.href)}
                 role="menuitem"
                 data-menuitem
-                className="flex w-full items-center justify-between rounded-xl px-3 py-2 text-sm text-gray-100 hover:bg-white/5 focus:bg-white/10 focus:outline-none"
+                className="flex w-full items-center justify-between rounded-xl px-3 py-2 text-sm text-gray-100 hover:bg-white/5 focus:bg-white/10 focus:outline-hidden"
                 // Close immediately once a choice is made
                 onClick={() => scheduleClose(0)}
               >

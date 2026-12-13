@@ -53,7 +53,7 @@ function SwitchPills({
 
   // Container sizing
   const baseContainer =
-    'relative overflow-hidden rounded-full border bg-white/5 backdrop-blur ' +
+    'relative overflow-hidden rounded-full border bg-white/5 backdrop-blur-sm ' +
     'border-emerald-400/40 shadow-[inset_0_1px_0_rgba(255,255,255,0.15)]';
   const spacing = 'p-1';
   const responsive =
@@ -73,7 +73,7 @@ function SwitchPills({
         <div
           className="absolute top-0 left-0 h-full rounded-full
                      transition-transform duration-300 ease-out will-change-transform
-                     bg-gradient-to-r from-sky-500 to-fuchsia-500 hover:from-sky-400 hover:to-fuchsia-400 shadow-lg shadow-fuchsia-500/20"
+                     bg-linear-to-r from-sky-500 to-fuchsia-500 hover:from-sky-400 hover:to-fuchsia-400 shadow-lg shadow-fuchsia-500/20"
           style={{
             width: `${widthPct}%`,
             transform: `translateX(${activeIndex * 100}%)`,
@@ -109,7 +109,7 @@ function SwitchPills({
 function SkeletonCard() {
   return (
     <div className="relative overflow-hidden rounded-lg bg-white/5">
-      <div className="aspect-[2/3] animate-pulse bg-white/10" />
+      <div className="aspect-2/3 animate-pulse bg-white/10" />
       <div className="p-3">
         <div className="mb-2 h-4 w-4/5 animate-pulse rounded bg-white/10" />
         <div className="h-3 w-1/3 animate-pulse rounded bg-white/10" />

@@ -97,11 +97,11 @@ export default function GenrePage() {
             {Array.from({ length: 12 }).map((_, i) => (
               <div key={i} className="block h-full">
                 <div className="h-full overflow-hidden rounded-xl border border-white/10 bg-white/5 flex flex-col">
-                  <div className="relative aspect-[2/3]">
+                  <div className="relative aspect-2/3">
                     <div className="absolute inset-0 animate-pulse bg-white/10" />
                   </div>
                   <div className="p-2 mt-auto">
-                    <div className="h-[2.75rem] w-full rounded bg-white/10 animate-pulse mb-2" />
+                    <div className="h-11 w-full rounded bg-white/10 animate-pulse mb-2" />
                     <div className="h-3 w-16 rounded bg-white/10 animate-pulse" />
                   </div>
                 </div>
@@ -118,7 +118,7 @@ export default function GenrePage() {
               return (
                 <Link key={m.id} href={`/movie/${m.id}`} className="block h-full">
                   <div className="h-full overflow-hidden rounded-xl border border-white/10 bg-white/5 hover:bg-white/10 transition flex flex-col">
-                    <div className="relative aspect-[2/3]">
+                    <div className="relative aspect-2/3">
                       {m.poster_path ? (
                         <Image
                           src={getImageUrl(m.poster_path, 'w342')}
@@ -134,7 +134,7 @@ export default function GenrePage() {
                     </div>
                     <div className="p-2 mt-auto">
                       {/* fixed space for two lines of title */}
-                      <div className="text-sm text-white line-clamp-2 min-h-[2.75rem]">
+                      <div className="text-sm text-white line-clamp-2 min-h-11">
                         {t}
                       </div>
                       <div className="text-xs text-white/70 mt-1">{year}</div>

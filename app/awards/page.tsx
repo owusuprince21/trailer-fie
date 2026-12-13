@@ -75,7 +75,7 @@ export default function AwardsPage() {
                   onMouseEnter={() => prefetchAward(queryClient, award.slug)}
                   onFocus={() => prefetchAward(queryClient, award.slug)}
                   onTouchStart={() => prefetchAward(queryClient, award.slug)}
-                  className="group overflow-hidden rounded-lg border border-white/10 bg-white/[0.04] transition hover:-translate-y-1 hover:border-cyan-300/60 hover:bg-white/[0.07]"
+                  className="group overflow-hidden rounded-lg border border-white/10 bg-white/4 transition hover:-translate-y-1 hover:border-cyan-300/60 hover:bg-white/[0.07]"
                 >
                   <div className="relative aspect-square bg-neutral-900">
                     {award.imageUrl ? (
@@ -87,7 +87,7 @@ export default function AwardsPage() {
                         className="object-contain p-5 transition duration-300 group-hover:scale-105"
                       />
                     ) : (
-                      <div className="flex h-full items-center justify-center bg-gradient-to-br from-slate-800 to-neutral-950">
+                      <div className="flex h-full items-center justify-center bg-linear-to-br from-slate-800 to-neutral-950">
                         <Award className="h-14 w-14 text-cyan-300" />
                       </div>
                     )}
@@ -131,7 +131,7 @@ function AwardsSkeleton() {
   return (
     <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5 xl:grid-cols-6">
       {Array.from({ length: 12 }).map((_, index) => (
-        <div key={index} className="overflow-hidden rounded-lg border border-white/10 bg-white/[0.04]">
+        <div key={index} className="overflow-hidden rounded-lg border border-white/10 bg-white/4">
           <Skeleton className="aspect-square w-full bg-white/10" />
           <div className="space-y-2 p-3">
             <Skeleton className="h-4 w-4/5 bg-white/10" />

@@ -43,7 +43,7 @@ function SidebarSkeleton() {
 }
 function ResultCardSkeleton() {
   return (
-    <article className="rounded-xl border border-white/10 bg-white/5 shadow">
+    <article className="rounded-xl border border-white/10 bg-white/5 shadow-sm">
       <div className="flex gap-4 p-3 sm:p-4">
         <div className="relative w-[85px] h-[125px] shrink-0 overflow-hidden rounded">
           <Skel className="absolute inset-0" />
@@ -362,7 +362,7 @@ function ResultCard({
 }) {
   return (
     <Link href={href} className="block">
-      <article className="rounded-xl border border-white/10 bg-white/5 hover:bg-white/10 transition shadow">
+      <article className="rounded-xl border border-white/10 bg-white/5 hover:bg-white/10 transition shadow-sm">
         <div className="flex gap-4 p-3 sm:p-4">
           <div className="relative w-[85px] h-[125px] shrink-0 overflow-hidden rounded">
             {imagePath ? (

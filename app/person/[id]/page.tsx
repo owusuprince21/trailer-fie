@@ -145,7 +145,7 @@ function KnownForScroller({ items }: { items: Array<CastCredit | CrewCredit> }) 
                 href={getCreditHref(item)}
                 className="group w-[140px] shrink-0"
               >
-                <div className="relative aspect-[2/3] overflow-hidden rounded-lg bg-white/10 shadow-md">
+                <div className="relative aspect-2/3 overflow-hidden rounded-lg bg-white/10 shadow-md">
                   {item.poster_path ? (
                     <Image
                       src={getImageUrl(item.poster_path, 'w342')}
@@ -160,7 +160,7 @@ function KnownForScroller({ items }: { items: Array<CastCredit | CrewCredit> }) 
                     </div>
                   )}
                 </div>
-                <p className="mt-2 line-clamp-2 min-h-[2.5rem] text-center text-sm leading-snug text-white/90 group-hover:text-sky-300">
+                <p className="mt-2 line-clamp-2 min-h-10 text-center text-sm leading-snug text-white/90 group-hover:text-sky-300">
                   {title}
                 </p>
               </Link>
@@ -188,7 +188,7 @@ function CareerBanner({
   const hasAwards = typeof wins === 'number' || typeof nominations === 'number';
 
   return (
-    <section className="mt-8 overflow-hidden rounded-xl bg-gradient-to-r from-sky-950 via-cyan-900 to-sky-800 px-5 py-5 text-white shadow-lg">
+    <section className="mt-8 overflow-hidden rounded-xl bg-linear-to-r from-sky-950 via-cyan-900 to-sky-800 px-5 py-5 text-white shadow-lg">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
         <div className="flex items-center gap-3">
           <Award className="h-7 w-7 text-cyan-200" />
@@ -303,7 +303,7 @@ export default function PersonDetailPage() {
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-10">
             {/* LEFT: Profile + Social + Personal Info (skeleton) */}
             <aside className="lg:sticky lg:top-24 lg:col-span-1 lg:self-start">
-              <Skel className="relative aspect-[2/3] w-full max-w-sm mx-auto rounded-xl shadow-2xl" />
+              <Skel className="relative aspect-2/3 w-full max-w-sm mx-auto rounded-xl shadow-2xl" />
               <div className="flex items-center gap-4 mt-5">
                 {Array.from({ length: 5 }).map((_, i) => (
                   <Skel key={i} className="h-9 w-9 rounded-full" />
@@ -337,7 +337,7 @@ export default function PersonDetailPage() {
                 <div className="flex gap-3 md:gap-4">
                   {Array.from({ length: 6 }).map((_, i) => (
                     <div key={i} className="w-[130px] sm:w-[150px]">
-                      <Skel className="w-full aspect-[2/3] rounded-lg" />
+                      <Skel className="w-full aspect-2/3 rounded-lg" />
                       <SkelLine className="w-24 mt-2" />
                     </div>
                   ))}
@@ -395,7 +395,7 @@ export default function PersonDetailPage() {
           {/* LEFT: Profile + Social + Personal Info */}
           <aside className="lg:sticky lg:top-24 lg:col-span-1 lg:self-start">
             {/* Profile */}
-            <div className="relative aspect-[2/3] w-full max-w-sm mx-auto overflow-hidden rounded-xl shadow-2xl bg-white/5">
+            <div className="relative aspect-2/3 w-full max-w-sm mx-auto overflow-hidden rounded-xl shadow-2xl bg-white/5">
               <Image
                 src={
                   !profileImageError && person.profile_path
@@ -573,7 +573,7 @@ export default function PersonDetailPage() {
                     {person.biography}
                   </p>
                   {!bioExpanded && person.biography.length > 520 && (
-                    <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-black to-transparent" />
+                    <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-linear-to-t from-black to-transparent" />
                   )}
                 </div>
                 {person.biography.length > 520 && (

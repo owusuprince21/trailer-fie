@@ -139,7 +139,7 @@ export default function FavoritesPage() {
               return (
                 <li key={`${m.media_type}-${m.id}`} className="group relative">
                   <Link href={href} className="block rounded-lg overflow-hidden bg-white/5">
-                    <div className="relative aspect-[2/3]">
+                    <div className="relative aspect-2/3">
                       {m.poster_path ? (
                         <Image
                           src={getImageUrl(m.poster_path, 'w342')}

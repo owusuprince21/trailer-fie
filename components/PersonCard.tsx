@@ -61,7 +61,7 @@ export default function PersonCard({ person }: PersonCardProps) {
         aria-label={`View ${name}'s profile`}
       >
         {/* Image */}
-        <div className="relative aspect-[2/3] overflow-hidden">
+        <div className="relative aspect-2/3 overflow-hidden">
           {!imageError && person.profile_path ? (
             <Image
               src={getImageUrl(person.profile_path)}
